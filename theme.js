@@ -382,6 +382,40 @@
       gap: 6px;
       z-index: 2147483000;
     }
+    #hana-fx {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 2147482000;
+    }
+    .hana-bit {
+      position: absolute;
+      top: -20px;
+      width: 8px;
+      height: 12px;
+      border-radius: 2px;
+      animation: hanaRain 1.35s ease-in forwards;
+    }
+    .hana-bit.is-coin {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font: 700 10px "Segoe UI", sans-serif;
+      color: #3d2d08;
+    }
+    .hana-bit.is-coin::after { content: "$"; }
+    @keyframes hanaRain {
+      to { transform: translateY(105vh) rotate(280deg); opacity: .15; }
+    }
+    body.hana-tg .hana-cashflash { animation: hanaCash .7s ease; }
+    @keyframes hanaCash {
+      0% { color: #ffe08a !important; }
+      100% { color: #fff; }
+    }
     #hana-dock button {
       border: 0;
       background: #202b36;
@@ -397,7 +431,9 @@
       [data-testid="conversation-list-item"],
       .hana-tools,
       .hana-bar,
-      [data-testid="task-card"] { animation: none; }
+      [data-testid="task-card"],
+      .hana-bit,
+      .hana-cashflash { animation: none; }
     }
   `;
 
@@ -520,6 +556,51 @@
       if (boxed) el.classList.add("hana-flat");
     });
   }
+
+  function fxLayer() {
+    let layer = document.getElementById("hana-fx");
+    if (!layer) {
+      layer = document.createElement("div");
+      layer.id = "hana-fx";
+      document.body.appendChild(layer);
+    }
+    return layer;
+  }
+  function burst(kind, from) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const layer = fxLayer();
+    const colors = kind === "money"
+      ? ["#f6d36b", "#ffe9a8", "#c6a15b", "#fff4cc"]
+      : ["#8eb8ff", "#f2a3c7", "#ffe08a", "#9ad7c2", "#ffffff"];
+    const count = kind === "money" ? 26 : 40;
+    const rect = from && from.getBoundingClientRect ? from.getBoundingClientRect() : null;
+    for (let i = 0; i < count; i++) {
+      const bit = document.createElement("i");
+      bit.className = "hana-bit" + (kind === "money" ? " is-coin" : "");
+      const x = rect ? rect.left + Math.random() * Math.max(rect.width, 40) : Math.random() * window.innerWidth;
+      bit.style.left = Math.max(0, x) + "px";
+      bit.style.top = (rect ? rect.top : -12) + "px";
+      if (kind !== "money") bit.style.background = colors[i % colors.length];
+      else bit.style.background = colors[i % colors.length];
+      bit.style.animationDelay = (Math.random() * 0.18) + "s";
+      layer.appendChild(bit);
+      setTimeout(() => bit.remove(), 1600);
+    }
+  }
+  document.addEventListener("click", (event) => {
+    if (!skinOn()) return;
+    const gift = event.target.closest && event.target.closest('[data-testid="gift-btn"]');
+    const open = event.target.closest && event.target.closest("button");
+    const cash = event.target.closest && event.target.closest('[data-testid="profile-user-live-balance-trigger"], .hana-money');
+    if (gift) burst("pop", gift);
+    else if (open && /^open$/i.test((open.innerText || "").trim())) burst("pop", open);
+    if (cash) {
+      cash.classList.remove("hana-cashflash");
+      void cash.offsetWidth;
+      cash.classList.add("hana-cashflash");
+      burst("money", cash);
+    }
+  }, true);
 
   function dressGift() {
     const btn = document.querySelector('[data-testid="gift-btn"]');
