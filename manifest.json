@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Helper Active Radar",
-  "version": "2.0.0",
-  "description": "Скин сайта, звук на reply to mail/message, и живые байты от первого лица для Chat Active.",
+  "version": "3.1.0",
+  "description": "Мессенджер-скин helper-app.com и живые байты для Chat Active.",
   "permissions": ["activeTab", "scripting", "storage", "alarms"],
   "host_permissions": ["https://helper-app.com/*"],
   "action": {
@@ -15,7 +15,7 @@
   "content_scripts": [
     {
       "matches": ["https://helper-app.com/*"],
-      "js": ["theme.js", "content.js"],
+      "js": ["sound.js", "theme.js", "content.js"],
       "run_at": "document_idle"
     }
   ]
