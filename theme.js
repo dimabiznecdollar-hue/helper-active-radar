@@ -1,40 +1,39 @@
-// Telegram shell. Moves the chat list left, tasks right, and rebuilds the composer bar.
-// Does not rename Chat / Active.
+// WhatsApp-like paint. Does not move site buttons. Does not rename Chat / Active.
 (function () {
   if (window.__HANA_SKIN__) return;
   window.__HANA_SKIN__ = true;
 
   const CSS = `
     html, :root {
-      --bg-primary: 213 40% 9% !important;
-      --bg-secondary: 210 28% 14% !important;
-      --bg-tertiary: 210 24% 18% !important;
-      --bg-input: 214 22% 18% !important;
-      --bg-card: 210 28% 16% !important;
-      --bg-menu-item: 211 24% 18% !important;
-      --bg-user-chat: 210 47% 32% !important;
-      --bg-table-line: 213 28% 12% !important;
-      --bg-dropdown-hover: 210 47% 32% !important;
-      --bg-back: 213 40% 9% !important;
-      --bg-comment-card: 211 32% 16% !important;
-      --text-primary: 0 0% 100% !important;
-      --text-secondary: 207 16% 72% !important;
-      --text-tertiary: 207 12% 56% !important;
-      --text-disabled: 207 8% 42% !important;
-      --border-primary: 210 16% 22% !important;
-      --border-secondary: 213 24% 12% !important;
-      --border-tertiary: 207 14% 70% !important;
-      --primary: 211 46% 54% !important;
-      --secondary: 211 28% 64% !important;
+      --bg-primary: 200 21% 8% !important;
+      --bg-secondary: 192 19% 11% !important;
+      --bg-tertiary: 196 15% 15% !important;
+      --bg-input: 196 14% 16% !important;
+      --bg-card: 192 16% 13% !important;
+      --bg-menu-item: 196 14% 16% !important;
+      --bg-user-chat: 168 100% 18% !important;
+      --bg-table-line: 200 14% 8% !important;
+      --bg-dropdown-hover: 168 30% 16% !important;
+      --bg-back: 200 21% 8% !important;
+      --bg-comment-card: 196 14% 13% !important;
+      --text-primary: 180 7% 93% !important;
+      --text-secondary: 200 8% 62% !important;
+      --text-tertiary: 200 6% 48% !important;
+      --text-disabled: 200 4% 36% !important;
+      --border-primary: 200 8% 12% !important;
+      --border-secondary: 200 8% 10% !important;
+      --border-tertiary: 200 6% 18% !important;
+      --primary: 168 100% 33% !important;
+      --secondary: 168 24% 48% !important;
       --tertiary: 0 0% 100% !important;
-      --ring: 211 46% 54% !important;
-      --violet: 210 47% 32% !important;
+      --ring: 168 100% 33% !important;
+      --violet: 168 100% 18% !important;
       --white-on-the-dark-bg: 0 0% 100% !important;
       --icon-color-primary: 0, 0%, 100%, 100% !important;
-      --icon-color-secondary: 207, 16%, 76%, 100% !important;
-      --icon-color-tertiary: 211 46% 54% !important;
-      --icon-color-disabled: 207, 8%, 42%, 100% !important;
-      --task-card-bg: #202b36 !important;
+      --icon-color-secondary: 200, 8%, 70%, 100% !important;
+      --icon-color-tertiary: 168 100% 33% !important;
+      --icon-color-disabled: 200, 4%, 36%, 100% !important;
+      --task-card-bg: #1f2c34 !important;
       --task-gradient-mail: none !important;
       --task-gradient-reply: none !important;
       --task-gradient-like-wink: none !important;
@@ -50,9 +49,9 @@
       --gradients-info: none !important;
       --bg-custom-disable-btn-color: 211, 18%, 24%, 70% !important;
     }
-    html, body { background: #0e1621 !important; color: #fff !important; }
+    html, body { background: #0b141a !important; color: #e9edef !important; }
     body.hana-tg header {
-      background: #17212b !important;
+      background: #1f2c34 !important;
       border: 0 !important;
       box-shadow: none !important;
     }
@@ -64,14 +63,14 @@
     body.hana-tg [data-testid="operator-navigation-more-dropdown-trigger"] {
       background: transparent !important;
       border: 0 !important;
-      color: #8ea4b8 !important;
+      color: #8696a0 !important;
       border-radius: 999px !important;
       height: 32px !important;
       box-shadow: none !important;
     }
     body.hana-tg [data-testid="operator-navigation-chat"] {
-      background: #2b5278 !important;
-      color: #fff !important;
+      background: #00a884 !important;
+      color: #111b21 !important;
     }
     body.hana-tg [data-testid="profile-user-live-balance-trigger"],
     body.hana-tg .hana-money,
@@ -136,7 +135,7 @@
     body.hana-tg [data-hana-row="1"] {
       display: flex !important;
       flex-direction: row !important;
-      background: #0e1621 !important;
+      background: #0b141a !important;
     }
     body.hana-tg [data-hana-col="dialogs"] {
       order: 1 !important;
@@ -144,13 +143,13 @@
       min-width: 320px !important;
       max-width: 360px !important;
       flex: 0 0 340px !important;
-      background: #17212b !important;
+      background: #111b21 !important;
       border: 0 !important;
       box-shadow: none !important;
     }
     body.hana-tg [data-hana-col="dialogs"] > div {
-      border-left: 0 !important;
-      background: #17212b !important;
+      border: 0 !important;
+      background: #111b21 !important;
       width: 100% !important;
     }
     body.hana-tg [data-hana-col="chat"] {
@@ -158,7 +157,7 @@
       flex: 1 1 auto !important;
       min-width: 0 !important;
       position: relative !important;
-      background: #0e1621 !important;
+      background: #0b141a !important;
     }
     body.hana-tg [data-hana-col="tasks"] {
       order: 3 !important;
@@ -168,47 +167,43 @@
       flex: 0 0 250px !important;
       border: 0 !important;
       box-shadow: none !important;
-      background: #17212b !important;
+      background: #111b21 !important;
     }
     body.hana-tg [data-testid="tasks-panel"] {
       width: 250px !important;
-      border-right: 0 !important;
-      border-left: 0 !important;
-      background: #17212b !important;
+      border: 0 !important;
+      background: #111b21 !important;
     }
     .content-body {
       position: relative !important;
-      background-color: #0e1621 !important;
-      background-image: none !important;
-    }
-    body.hana-tg .content-body::after {
-      content: "";
-      position: absolute;
-      right: 18px;
-      bottom: 12px;
-      width: 210px;
-      height: 300px;
-      background: var(--hana-art) center bottom / contain no-repeat;
-      opacity: .2;
-      pointer-events: none;
-      z-index: 0;
+      background-color: #0b141a !important;
+      background-image: radial-gradient(rgba(134,150,160,.08) 1px, transparent 1px) !important;
+      background-size: 18px 18px !important;
     }
     body.hana-tg .content-body > * { position: relative; z-index: 1; }
     .bg-bg-user-chat {
-      background-color: #2b5278 !important;
-      color: #fff !important;
-      border-radius: 16px 16px 4px 16px !important;
+      background-color: #005c4b !important;
+      color: #e9edef !important;
+      border: 0 !important;
+      box-shadow: none !important;
+      border-radius: 8px 8px 2px 8px !important;
     }
     body.hana-tg .hana-in .self-start > div,
     body.hana-tg .hana-in .items-start > div {
-      background: #182533 !important;
-      border-radius: 16px 16px 16px 4px !important;
-    }
-    [data-testid="profile-ru-modal-trigger"],
-    [data-testid="profile-tu-modal-trigger"] {
-      background: transparent !important;
-      border-color: transparent !important;
+      background: #202c33 !important;
+      border: 0 !important;
       box-shadow: none !important;
+      border-radius: 8px 8px 8px 2px !important;
+    }
+    body.hana-tg [data-testid="emails-number-color-box"],
+    body.hana-tg [data-testid="messages-number-color-box"],
+    body.hana-tg [data-hana-col="chat"] button,
+    body.hana-tg [data-testid="profile-ru-modal-trigger"],
+    body.hana-tg [data-testid="profile-tu-modal-trigger"] {
+      background: transparent !important;
+      border: 0 !important;
+      box-shadow: none !important;
+      border-radius: 999px !important;
     }
     body.hana-tg .hana-tools {
       position: static;
@@ -248,22 +243,24 @@
     body.hana-tg [data-testid="select-dialog-type-trigger"],
     body.hana-tg [data-testid="select-dialog-state-trigger"],
     body.hana-tg [data-testid="select-multichat-trigger"] {
-      background: #242f3d !important;
+      background: transparent !important;
       border: 0 !important;
-      color: #d7e3ef !important;
+      color: #8696a0 !important;
       border-radius: 999px !important;
       height: 32px !important;
+      box-shadow: none !important;
     }
     body.hana-tg [data-testid="select-dialog-type-trigger"].hana-on,
     body.hana-tg [data-testid="select-dialog-state-trigger"].hana-on {
-      background: #2b5278 !important;
-      color: #fff !important;
+      background: #005c4b !important;
+      color: #e9edef !important;
     }
     body.hana-tg [data-testid="dialogs-search-filter-field"] {
-      background: #242f3d !important;
+      background: #202c33 !important;
       border: 0 !important;
-      border-radius: 20px !important;
+      border-radius: 8px !important;
       height: 36px !important;
+      box-shadow: none !important;
     }
     body.hana-tg [data-testid="conversation-list-item"] {
       background: transparent !important;
@@ -271,20 +268,20 @@
       border-radius: 12px !important;
       margin: 1px 6px !important;
     }
-    body.hana-tg [data-testid="conversation-list-item"]:hover { background: #202b36 !important; }
-    body.hana-tg [data-testid="conversation-list-item"].hana-current { background: #2b5278 !important; }
+    body.hana-tg [data-testid="conversation-list-item"]:hover { background: #202c33 !important; }
+    body.hana-tg [data-testid="conversation-list-item"].hana-current { background: #2a3942 !important; }
     body.hana-tg [data-testid="task-card"] {
-      background: #202b36 !important;
+      background: #1f2c34 !important;
       background-image: none !important;
       box-shadow: none !important;
       border: 0 !important;
-      border-radius: 12px !important;
+      border-radius: 10px !important;
       margin: 6px !important;
     }
     body.hana-tg [data-testid="task-card"].hana-ping { animation: hanaIn .35s ease both; }
     @keyframes hanaIn { from { opacity: .35; transform: translateY(4px); } to { opacity: 1; transform: none; } }
     body.hana-tg [data-testid="dialog-footer-block"] {
-      background: #17212b !important;
+      background: #1f2c34 !important;
       padding: 8px 12px 12px !important;
     }
     body.hana-tg [data-testid="dialog-footer-form"] {
@@ -345,7 +342,7 @@
       flex: 1 1 auto !important;
       min-width: 120px !important;
       min-height: 42px !important;
-      background: #242f3d !important;
+      background: #202c33 !important;
       color: #fff !important;
       border: 0 !important;
       border-radius: 21px !important;
@@ -360,8 +357,8 @@
       height: 40px !important;
       margin-left: 6px !important;
       border-radius: 999px !important;
-      background: #5288c1 !important;
-      color: #fff !important;
+      background: #00a884 !important;
+      color: #111b21 !important;
       border: 0 !important;
       box-shadow: none !important;
       font-size: 14px !important;
