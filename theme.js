@@ -59,9 +59,9 @@
     body.hana-tg header > div {
       display: flex !important;
       align-items: center !important;
-      gap: 8px !important;
+      gap: 16px !important;
       height: 52px !important;
-      padding: 0 12px !important;
+      padding: 0 18px !important;
       grid-template-columns: none !important;
     }
     [data-testid="navigation-logo-link"] { font-size: 0 !important; color: transparent !important; width: 28px !important; min-width: 28px !important; overflow: hidden !important; }
@@ -81,8 +81,51 @@
       background: #2b5278 !important;
       color: #fff !important;
     }
-    body.hana-tg [data-testid="profile-user-live-balance-trigger"] { margin-left: auto !important; }
-    .hana-money, .hana-balance { background: transparent !important; border: 0 !important; box-shadow: none !important; color: #fff !important; }
+    body.hana-tg [data-testid="profile-user-live-balance-trigger"] {
+      margin-left: auto !important;
+      background: transparent !important;
+      border: 0 !important;
+      box-shadow: none !important;
+      height: auto !important;
+      padding: 0 4px !important;
+    }
+    body.hana-tg [data-testid="assigned-profiles-counter"],
+    body.hana-tg .hana-money,
+    body.hana-tg .hana-balance {
+      background: transparent !important;
+      border: 0 !important;
+      box-shadow: none !important;
+      color: #fff !important;
+      height: auto !important;
+      padding: 0 4px !important;
+    }
+    body.hana-tg .hana-counts {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    body.hana-tg .hana-counts [data-testid="emails-number-color-box"],
+    body.hana-tg .hana-counts [data-testid="messages-number-color-box"] {
+      width: auto !important;
+      min-width: 0 !important;
+      height: 28px !important;
+      border: 0 !important;
+      background: #242f3d !important;
+      border-radius: 999px !important;
+      flex-direction: row !important;
+      gap: 6px !important;
+      padding: 0 10px !important;
+      box-shadow: none !important;
+    }
+    body.hana-tg .sticker-msg__size,
+    body.hana-tg .sticker-msg__size.bg-bg-user-chat {
+      background: transparent !important;
+      background-color: transparent !important;
+      border: 0 !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
+      padding: 0 !important;
+    }
     body.hana-tg [data-hana-row="1"] {
       display: flex !important;
       flex-direction: row !important;
@@ -160,6 +203,10 @@
       background: rgba(23,33,43,.92);
       border-radius: 999px;
       padding: 2px 4px;
+      width: max-content;
+      max-width: 340px;
+      overflow: hidden;
+      flex-wrap: nowrap;
     }
     body.hana-tg .hana-tools button,
     body.hana-tg .hana-tools [data-testid] {
@@ -332,6 +379,7 @@
   const soundOn = () => localStorage.getItem("hanaSoundOff") !== "1";
   const TOOLS = ["handle-bookmark-btn","handle-premium-status-btn","handle-vip-status-btn","handle-pin-btn","show-notes-btn","open-starred-messages-btn","open-prior-connection-btn","actions-trigger","navigate-to-email-chat-btn"];
   const BAR = ["emoji-btn","sticker-btn","media-btn","gift-btn","post-btn","message-composer-translate","dialog-footer-form-send-btn"];
+  const COUNTS = ["emails-number-color-box","messages-number-color-box"];
 
   function remember(el) {
     if (el.dataset.hanaHome) return;
@@ -341,8 +389,23 @@
   }
   function park(el, box) {
     if (!el || !box) return;
+    const id = el.getAttribute("data-testid");
+    if (id) {
+      box.querySelectorAll(`[data-testid="${id}"]`).forEach((old) => {
+        if (old !== el) old.remove();
+      });
+    }
     remember(el);
     if (el.parentElement !== box) box.appendChild(el);
+  }
+  function trimBox(box, allow) {
+    if (!box) return;
+    const seen = new Set();
+    [...box.children].forEach((el) => {
+      const id = el.getAttribute("data-testid") || "";
+      if (!allow.includes(id) || seen.has(id)) el.remove();
+      else seen.add(id);
+    });
   }
   function unpark(el) {
     if (!el || !el._hanaParent) return;
@@ -379,6 +442,23 @@
       chat.appendChild(box);
     }
     TOOLS.forEach((id) => park(document.querySelector(`[data-testid="${id}"]`), box));
+    trimBox(box, TOOLS);
+  }
+
+  function dressTop() {
+    const header = document.querySelector("header > div");
+    if (!header) return;
+    let slot = header.querySelector(":scope > .hana-counts");
+    if (!slot) {
+      slot = document.createElement("div");
+      slot.className = "hana-counts";
+      const avatar = header.querySelector('[data-testid="profile-user-info-dropdown-trigger"]');
+      const holder = avatar ? [...header.children].find((child) => child.contains(avatar)) : null;
+      if (holder) header.insertBefore(slot, holder);
+      else header.appendChild(slot);
+    }
+    COUNTS.forEach((id) => park(document.querySelector(`[data-testid="${id}"]`), slot));
+    trimBox(slot, COUNTS);
   }
 
   function dressComposer() {
@@ -402,7 +482,7 @@
   }
 
   function undress() {
-    [...TOOLS, ...BAR, "dialog-footer-form-textarea"].forEach((id) => unpark(document.querySelector(`[data-testid="${id}"]`)));
+    [...TOOLS, ...BAR, ...COUNTS, "dialog-footer-form-textarea"].forEach((id) => unpark(document.querySelector(`[data-testid="${id}"]`)));
     document.querySelectorAll(".hana-hide").forEach((el) => el.classList.remove("hana-hide"));
   }
 
@@ -466,9 +546,14 @@
   }
   function dress() {
     if (!skinOn()) return;
-    dressColumns();
-    dressTools();
-    dressComposer();
+    try {
+      dressColumns();
+      dressTools();
+      dressTop();
+      dressComposer();
+    } catch (err) {
+      console.error(err);
+    }
     const header = document.querySelector("header");
     if (header) {
       header.querySelectorAll("div, button").forEach((el) => {
