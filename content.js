@@ -41,7 +41,7 @@ if (!window.__HELPER_RADAR__) {
     el.textContent = text;
   }
 
-  const POOL_VERSION = 8;
+  const POOL_VERSION = 10;
 
   function firstName(raw) {
     const clean = String(raw || '').replace(/[,|]/g, ' ').replace(/\s+/g, ' ').trim();
@@ -444,8 +444,46 @@ if (!window.__HELPER_RADAR__) {
       'last one, do you want me, yes or no',
       'do you want me, yes or no'
     ];
-    const bank = questions.slice(0, 150);
-    const emos = ['😏', '💋', '😘', '🔥', '😳', '😉', '😈', '🥰', '😋', '😜', '😍', '🥵', '💕', '❤️'];
+    const winter = [
+      'are you ready for Christmas, yes or no',
+      'is your place already ready for the holiday, yes or no',
+      'do you decorate early or last minute',
+      'tree up already, yes or no',
+      'quiet Christmas or a loud one, which one is you',
+      'do you like Christmas more than New Year, yes or no',
+      'are you counting the days, yes or no',
+      'gifts or just being together, what matters more',
+      'do you buy gifts early, yes or no',
+      'hot cocoa or wine by the tree',
+      'fireplace and a movie, or going out',
+      'Christmas morning in pajamas or dressed up',
+      'do you actually like the holiday rush, yes or no',
+      'spending Christmas alone, yes or no',
+      'would you want company for the holiday, yes or no',
+      'would you want me there, yes or no',
+      'cozy night in or a big party',
+      'sweater weather or stay in bed',
+      'snow outside, me inside, sound good, yes or no',
+      'tree lights or candles',
+      'do you still get excited in December, yes or no',
+      'would a winter date with me be a yes or a no',
+      'would a Christmas kiss count as a gift, yes or no',
+      'do you want a girl who cooks a holiday dinner, yes or no',
+      'lonely in December or you like it quiet',
+      'are you the guy who makes the holiday feel warm, yes or no',
+      'cold hands, warm evening, want company, yes or no',
+      'is December your favorite, yes or no'
+    ];
+    const core = questions.slice(0, 150 - winter.length);
+    const bank = [];
+    let w = 0;
+    const gap = Math.max(1, Math.floor(core.length / winter.length));
+    for (let k = 0; k < core.length; k++) {
+      bank.push(core[k]);
+      if ((k + 1) % gap === 0 && w < winter.length) bank.push(winter[w++]);
+    }
+    while (w < winter.length) bank.push(winter[w++]);
+    const emos = ['❤️', '💋', '⁉️', '‼️', '😅', '🍑', '🥰', '😍', '😇', '💖'];
     const seen = new Set();
     const out = [];
     let i = 0;
@@ -453,12 +491,14 @@ if (!window.__HELPER_RADAR__) {
       const turn = Math.floor(i / hooks.length);
       let q = bank[turn % bank.length];
       const faithQ = /church|pray|faith|religion|religious/i.test(q);
+      const winterQ = /\bchristmas\b|\bnew year\b|\bwinter\b|\bsnow\b|\bcocoa\b|\bfireplace\b|\bdecember\b|\bsweater\b|\bthe holiday\b/i.test(q);
       const calm = ['', '{name}, ', 'hey {name}, ', "I'm {her}. ", '{name}, I\'m {her}. ', 'hey, ', 'cute question, ', 'honest one, '];
-      const hook = faithQ ? calm[i % calm.length] : hooks[i % hooks.length];
+      const cozy = ['', '{name}, ', 'hey {name}, ', "I'm {her}. ", '{name}, I\'m {her}. ', 'hey, ', 'winter thought, ', 'quick one, ', 'honest one, '];
+      const hook = faithQ ? calm[i % calm.length] : winterQ ? cozy[i % cozy.length] : hooks[i % hooks.length];
       if ((turn + (i % hooks.length)) % 5 === 0) q = q.toUpperCase();
-      const soft = ['🙂', '🙏', '💛', '☺️', '🤍', '😊'];
-      const a = faithQ ? soft[i % soft.length] : emos[(i + 2) % emos.length];
-      const b = faithQ ? soft[(i + 3) % soft.length] : emos[(i + 9) % emos.length];
+      const soft = ['❤️', '🥰', '😍', '😇', '💖', '😅'];
+      const a = (faithQ || winterQ) ? soft[i % soft.length] : emos[(i + 2) % emos.length];
+      const b = (faithQ || winterQ) ? soft[(i + 3) % soft.length] : emos[(i + 9) % emos.length];
       let msg = `${a} ${hook}${q}? ${b}`;
       msg = msg.replace(/\s+/g, ' ').replace(/\s+\?/g, '?').trim();
       const banned = /\b(fuck|cock|pussy|cum|dick|anal|ocean|panda|photo|picture|pic|gaze)\b/i.test(msg)
