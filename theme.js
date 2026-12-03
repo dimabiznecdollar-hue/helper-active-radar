@@ -55,22 +55,6 @@
       background: #17212b !important;
       border: 0 !important;
       box-shadow: none !important;
-      height: 52px !important;
-    }
-    body.hana-tg header > div {
-      display: flex !important;
-      align-items: center !important;
-      justify-content: space-between !important;
-      gap: 6px !important;
-      height: 52px !important;
-      padding: 0 14px !important;
-      grid-template-columns: none !important;
-      width: 100% !important;
-    }
-    body.hana-tg header > div > * { flex-shrink: 0 !important; }
-    body.hana-tg [data-hana-col="chat"] button {
-      border-color: transparent !important;
-      box-shadow: none !important;
     }
     [data-testid="navigation-logo-link"] { font-size: 0 !important; color: transparent !important; width: 28px !important; min-width: 28px !important; overflow: hidden !important; }
     [data-testid="navigation-logo-link"] img, [data-testid="navigation-logo-link"] svg { opacity: 0 !important; }
@@ -210,11 +194,6 @@
       z-index: 0;
     }
     body.hana-tg .content-body > * { position: relative; z-index: 1; }
-    body.hana-tg [data-hana-col="chat"] > div,
-    body.hana-tg [data-testid="tasks-panel"],
-    body.hana-tg header * {
-      border-color: transparent !important;
-    }
     .bg-bg-user-chat {
       background-color: #2b5278 !important;
       color: #fff !important;
@@ -489,44 +468,19 @@
     row.dataset.hanaRow = "1";
   }
 
+  function release(ids) {
+    ids.forEach((id) => {
+      document.querySelectorAll(`[data-testid="${id}"]`).forEach(unpark);
+    });
+  }
   function dressTools() {
-    const header = document.querySelector("header > div");
-    if (!header) return;
-    let box = header.querySelector(":scope > .hana-tools");
-    if (!box) {
-      box = document.createElement("div");
-      box.className = "hana-tools";
-      const bal = header.querySelector('[data-testid="profile-user-live-balance-trigger"]');
-      const holder = bal ? [...header.children].find((child) => child.contains(bal)) : null;
-      if (holder) header.insertBefore(box, holder);
-      else header.appendChild(box);
-    }
-    TOOLS.forEach((id) => park(document.querySelector(`[data-testid="${id}"]`), box));
-    trimBox(box, TOOLS);
+    release(TOOLS);
+    document.querySelectorAll(".hana-tools").forEach((el) => el.remove());
   }
 
   function dressTop() {
-    const header = document.querySelector("header > div");
-    if (!header) return;
-    if (!header.querySelector(":scope > .hana-spacer")) {
-      const spacer = document.createElement("div");
-      spacer.className = "hana-spacer";
-      const bal = header.querySelector('[data-testid="profile-user-live-balance-trigger"]');
-      const holder = bal ? [...header.children].find((child) => child.contains(bal)) : null;
-      if (holder) header.insertBefore(spacer, holder);
-      else header.appendChild(spacer);
-    }
-    let slot = header.querySelector(":scope > .hana-counts");
-    if (!slot) {
-      slot = document.createElement("div");
-      slot.className = "hana-counts";
-      const avatar = header.querySelector('[data-testid="profile-user-info-dropdown-trigger"]');
-      const holder = avatar ? [...header.children].find((child) => child.contains(avatar)) : null;
-      if (holder) header.insertBefore(slot, holder);
-      else header.appendChild(slot);
-    }
-    COUNTS.forEach((id) => park(document.querySelector(`[data-testid="${id}"]`), slot));
-    trimBox(slot, COUNTS);
+    release(COUNTS);
+    document.querySelectorAll(".hana-counts, .hana-spacer").forEach((el) => el.remove());
   }
 
   function flattenChips() {
