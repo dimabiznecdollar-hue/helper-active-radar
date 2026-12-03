@@ -53,7 +53,8 @@
     html, body { background: #0e1621 !important; color: #fff !important; }
     body.hana-tg header {
       background: #17212b !important;
-      border-bottom: 1px solid #0e1621 !important;
+      border: 0 !important;
+      box-shadow: none !important;
       height: 52px !important;
     }
     body.hana-tg header > div {
@@ -160,8 +161,8 @@
       max-width: 360px !important;
       flex: 0 0 340px !important;
       background: #17212b !important;
-      border-right: 1px solid #0d141c !important;
-      border-left: 0 !important;
+      border: 0 !important;
+      box-shadow: none !important;
     }
     body.hana-tg [data-hana-col="dialogs"] > div {
       border-left: 0 !important;
@@ -181,8 +182,8 @@
       min-width: 230px !important;
       max-width: 260px !important;
       flex: 0 0 250px !important;
-      border-left: 1px solid #0d141c !important;
-      border-right: 0 !important;
+      border: 0 !important;
+      box-shadow: none !important;
       background: #17212b !important;
     }
     body.hana-tg [data-testid="tasks-panel"] {
@@ -192,10 +193,27 @@
       background: #17212b !important;
     }
     .content-body {
+      position: relative !important;
       background-color: #0e1621 !important;
-      background-image:
-        radial-gradient(rgba(130,170,200,.05) 1px, transparent 1px) !important;
-      background-size: 22px 22px !important;
+      background-image: none !important;
+    }
+    body.hana-tg .content-body::after {
+      content: "";
+      position: absolute;
+      right: 18px;
+      bottom: 12px;
+      width: 210px;
+      height: 300px;
+      background: var(--hana-art) center bottom / contain no-repeat;
+      opacity: .2;
+      pointer-events: none;
+      z-index: 0;
+    }
+    body.hana-tg .content-body > * { position: relative; z-index: 1; }
+    body.hana-tg [data-hana-col="chat"] > div,
+    body.hana-tg [data-testid="tasks-panel"],
+    body.hana-tg header * {
+      border-color: transparent !important;
     }
     .bg-bg-user-chat {
       background-color: #2b5278 !important;
@@ -437,6 +455,7 @@
     }
   `;
 
+  document.documentElement.style.setProperty("--hana-art", `url("${chrome.runtime.getURL("hana-girl.jpg")}")`);
   const style = document.createElement("style");
   style.id = "hana-skin";
   style.textContent = CSS;

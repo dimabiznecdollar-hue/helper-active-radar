@@ -1,4 +1,4 @@
-# Helper Active Radar 3.3.5
+# Helper Active Radar 3.3.6
 
 Скин как Telegram для helper-app.com. Панели на своих местах. Chat и Active не переименовываются.
 
