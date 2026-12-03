@@ -285,19 +285,39 @@
     @keyframes hanaIn { from { opacity: .35; transform: translateY(4px); } to { opacity: 1; transform: none; } }
     body.hana-tg [data-testid="dialog-footer-block"] {
       background: #17212b !important;
-      padding: 8px 10px 12px !important;
+      padding: 8px 12px 12px !important;
+    }
+    body.hana-tg [data-testid="dialog-footer-form"] {
+      display: flex !important;
+      align-items: center !important;
+      gap: 4px !important;
+      width: 100% !important;
+    }
+    body.hana-tg [data-testid="dialog-footer-form"] > div,
+    body.hana-tg [data-testid="dialog-footer-form-textarea"],
+    body.hana-tg [data-testid="dialog-footer-form-textarea"] > div:not(.text-editor),
+    body.hana-tg [data-testid="dialog-footer-form-textarea"] > div:not(.text-editor) > div {
+      display: contents !important;
+    }
+    body.hana-tg [data-testid="message-composer-diagnostic"] {
+      position: absolute !important;
+      width: 1px !important;
+      height: 1px !important;
+      overflow: hidden !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
     }
     body.hana-tg [data-testid="emoji-btn"],
     body.hana-tg [data-testid="sticker-btn"],
     body.hana-tg [data-testid="media-btn"],
     body.hana-tg [data-testid="gift-btn"],
-    body.hana-tg [data-testid="post-btn"],
-    body.hana-tg [data-testid="message-composer-translate"] {
+    body.hana-tg [data-testid="post-btn"] {
+      order: 1 !important;
       display: inline-flex !important;
       visibility: visible !important;
-      width: 36px !important;
-      height: 36px !important;
-      min-width: 36px !important;
+      width: 34px !important;
+      height: 34px !important;
+      min-width: 34px !important;
       border-radius: 50% !important;
       background: transparent !important;
       border: 0 !important;
@@ -305,12 +325,40 @@
       color: #d7e3ef !important;
       pointer-events: auto !important;
     }
+    body.hana-tg [data-testid="message-composer-translate"] {
+      order: 1 !important;
+      display: inline-flex !important;
+      visibility: visible !important;
+      width: auto !important;
+      height: 34px !important;
+      min-width: 0 !important;
+      padding: 0 8px !important;
+      border-radius: 999px !important;
+      background: transparent !important;
+      border: 0 !important;
+      color: #d7e3ef !important;
+      pointer-events: auto !important;
+    }
+    body.hana-tg .message-composer-editor,
+    body.hana-tg .text-editor {
+      order: 2 !important;
+      flex: 1 1 auto !important;
+      min-width: 120px !important;
+      min-height: 42px !important;
+      background: #242f3d !important;
+      color: #fff !important;
+      border: 0 !important;
+      border-radius: 21px !important;
+      box-shadow: none !important;
+    }
     body.hana-tg [data-testid="dialog-footer-form-send-btn"] {
+      order: 3 !important;
       display: inline-flex !important;
       visibility: visible !important;
       pointer-events: auto !important;
       min-width: 76px !important;
-      height: 36px !important;
+      height: 40px !important;
+      margin-left: 6px !important;
       border-radius: 999px !important;
       background: #5288c1 !important;
       color: #fff !important;
@@ -318,19 +366,7 @@
       box-shadow: none !important;
       font-size: 14px !important;
     }
-    body.hana-tg [data-testid="dialog-footer-form-send-btn"]:active {
-      transform: scale(.96);
-    }
-    body.hana-tg .hana-hide { display: none !important; }
-    .message-composer-editor, .text-editor,
-    [data-testid="dialog-footer-form"] textarea,
-    [data-testid="dialog-footer-block"] textarea {
-      background: #242f3d !important;
-      color: #fff !important;
-      border: 0 !important;
-      border-radius: 18px !important;
-      box-shadow: none !important;
-    }
+    body.hana-tg [data-testid="dialog-footer-form-send-btn"]:active { transform: scale(.96); }
     #hana-dock {
       position: fixed;
       right: 16px;
