@@ -88,30 +88,31 @@
       background: #2b5278 !important;
       color: #fff !important;
     }
-    body.hana-tg [data-testid="profile-user-live-balance-trigger"] {
-      background: transparent !important;
-      border: 0 !important;
-      box-shadow: none !important;
-      height: auto !important;
-      padding: 0 4px !important;
-    }
-    body.hana-tg [data-testid="assigned-profiles-counter"],
+    body.hana-tg [data-testid="profile-user-live-balance-trigger"],
     body.hana-tg .hana-money,
-    body.hana-tg .hana-balance,
-    body.hana-tg [data-testid="profile-user-live-balance-trigger"] {
+    body.hana-tg .hana-balance {
       background: transparent !important;
+      background-color: transparent !important;
       border: 0 !important;
       box-shadow: none !important;
-      color: #e8eef5 !important;
+      color: #ffffff !important;
       height: auto !important;
-      padding: 0 2px !important;
-      font-weight: 600 !important;
+      padding: 0 !important;
+      font-size: 14px !important;
+      font-weight: 700 !important;
+      letter-spacing: .01em !important;
+      line-height: 1.2 !important;
       opacity: 1 !important;
     }
-    body.hana-tg [data-testid="assigned-profiles-counter"] {
+    body.hana-tg [data-testid="assigned-profiles-counter"],
+    body.hana-tg [data-testid="assigned-profiles-counter"] * {
+      background: transparent !important;
+      background-color: transparent !important;
+      border: 0 !important;
+      box-shadow: none !important;
+      color: #d7e3ef !important;
       font-size: 13px !important;
-      letter-spacing: .01em !important;
-      color: #f2f6fb !important;
+      font-weight: 650 !important;
     }
     body.hana-tg header svg {
       opacity: 1 !important;
@@ -130,7 +131,8 @@
       min-width: 0 !important;
       height: 28px !important;
       border: 0 !important;
-      background: #242f3d !important;
+      background: transparent !important;
+      color: #d7e3ef !important;
       border-radius: 999px !important;
       flex-direction: row !important;
       gap: 6px !important;
@@ -228,13 +230,15 @@
       border-color: transparent !important;
       box-shadow: none !important;
     }
-    body.hana-tg .hana-bar [data-testid="gift-btn"] svg { opacity: 0 !important; }
-    body.hana-tg .hana-bar [data-testid="gift-btn"] {
-      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d7e6f5' stroke-width='1.7' stroke-linejoin='round'><rect x='3' y='10' width='18' height='10' rx='1.5'/><path d='M3 14h18M12 10v10M12 10c-2.2 0-4-1.6-4-3.2S9.2 4 12 7c2.8-3 4-1.2 4 .8S14.2 10 12 10z'/></svg>") !important;
-      background-repeat: no-repeat !important;
-      background-position: center !important;
-      background-size: 18px 18px !important;
-    }
+    body.hana-tg [data-testid="dialog-message"] { animation: hanaRise .35s ease both; }
+    body.hana-tg [data-testid="conversation-list-item"] { animation: hanaFade .4s ease both; }
+    body.hana-tg .hana-tools { animation: hanaPop .45s ease both; }
+    body.hana-tg .hana-bar { animation: hanaLift .4s ease both; }
+    body.hana-tg [data-testid="task-card"] { animation: hanaPop .4s ease both; }
+    @keyframes hanaRise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    @keyframes hanaFade { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes hanaPop { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
+    @keyframes hanaLift { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
     body.hana-tg .hana-tools button,
     body.hana-tg .hana-tools [data-testid] {
       width: 32px !important;
@@ -388,7 +392,12 @@
       cursor: pointer;
     }
     @media (prefers-reduced-motion: reduce) {
-      [data-testid="task-card"].hana-ping { animation: none; }
+      [data-testid="task-card"].hana-ping,
+      [data-testid="dialog-message"],
+      [data-testid="conversation-list-item"],
+      .hana-tools,
+      .hana-bar,
+      [data-testid="task-card"] { animation: none; }
     }
   `;
 
@@ -512,6 +521,12 @@
     });
   }
 
+  function dressGift() {
+    const btn = document.querySelector('[data-testid="gift-btn"]');
+    if (!btn || btn.querySelector(".hana-gift")) return;
+    btn.innerHTML = '<svg class="hana-gift" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#e7eef6" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="10" width="18" height="10" rx="1.6"></rect><path d="M3 14.5h18M12 10v10"></path><path d="M12 10c-2 0-3.6-1.4-3.6-2.8S10 4.6 12 7.2C14 4.6 15.6 5.6 15.6 7.2S14 10 12 10z"></path></svg>';
+  }
+
   function dressComposer() {
     const form = document.querySelector('[data-testid="dialog-footer-form"]');
     if (!form) return;
@@ -602,6 +617,7 @@
       dressTools();
       dressTop();
       dressComposer();
+      dressGift();
       flattenChips();
     } catch (err) {
       console.error(err);
