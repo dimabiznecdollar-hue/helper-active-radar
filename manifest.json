@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Helper Active Radar",
-  "version": "1.3.0",
-  "description": "Chat Active radar for helper-app.com",
+  "version": "1.4.0",
+  "description": "Автобайты для Chat Active на helper-app.com. Кидает заготовки каждые 3 часа, подставляет имя, обновляет список Offline/Online.",
   "permissions": ["activeTab", "scripting", "storage", "alarms"],
   "host_permissions": ["https://helper-app.com/*"],
   "action": {
