@@ -82,7 +82,6 @@
       color: #fff !important;
     }
     body.hana-tg [data-testid="profile-user-live-balance-trigger"] {
-      margin-left: auto !important;
       background: transparent !important;
       border: 0 !important;
       box-shadow: none !important;
@@ -99,10 +98,12 @@
       height: auto !important;
       padding: 0 4px !important;
     }
+    body.hana-tg .hana-spacer { flex: 1 1 auto; min-width: 12px; }
     body.hana-tg .hana-counts {
       display: flex;
       align-items: center;
       gap: 8px;
+      margin-right: 8px;
     }
     body.hana-tg .hana-counts [data-testid="emails-number-color-box"],
     body.hana-tg .hana-counts [data-testid="messages-number-color-box"] {
@@ -193,10 +194,11 @@
     }
     body.hana-tg .hana-tools {
       position: absolute;
-      top: 10px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 30;
+      top: 8px;
+      right: 230px;
+      left: auto;
+      transform: none;
+      z-index: 20;
       display: flex;
       gap: 2px;
       align-items: center;
@@ -448,6 +450,14 @@
   function dressTop() {
     const header = document.querySelector("header > div");
     if (!header) return;
+    if (!header.querySelector(":scope > .hana-spacer")) {
+      const spacer = document.createElement("div");
+      spacer.className = "hana-spacer";
+      const bal = header.querySelector('[data-testid="profile-user-live-balance-trigger"]');
+      const holder = bal ? [...header.children].find((child) => child.contains(bal)) : null;
+      if (holder) header.insertBefore(spacer, holder);
+      else header.appendChild(spacer);
+    }
     let slot = header.querySelector(":scope > .hana-counts");
     if (!slot) {
       slot = document.createElement("div");
