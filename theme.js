@@ -248,15 +248,14 @@
       border-color: transparent !important;
       box-shadow: none !important;
     }
-    body.hana-tg [data-testid="dialog-message"] { animation: hanaRise .35s ease both; }
-    body.hana-tg [data-testid="conversation-list-item"] { animation: hanaFade .4s ease both; }
-    body.hana-tg .hana-tools { animation: hanaPop .45s ease both; }
-    body.hana-tg .hana-bar { animation: hanaLift .4s ease both; }
-    body.hana-tg [data-testid="task-card"] { animation: hanaPop .4s ease both; }
+    body.hana-tg .hana-enter-msg { animation: hanaRise .32s cubic-bezier(.16,.84,.32,1) both; }
+    body.hana-tg .hana-enter-row { animation: hanaFade .26s ease both; }
+    body.hana-tg .hana-enter-task { animation: hanaPop .3s cubic-bezier(.16,.84,.32,1) both; }
+    body.hana-tg .hana-enter-bar { animation: hanaLift .28s cubic-bezier(.16,.84,.32,1) both; }
     @keyframes hanaRise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
     @keyframes hanaFade { from { opacity: 0; } to { opacity: 1; } }
-    @keyframes hanaPop { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
-    @keyframes hanaLift { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    @keyframes hanaPop { from { opacity: 0; transform: scale(.97); } to { opacity: 1; transform: none; } }
+    @keyframes hanaLift { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
     body.hana-tg .hana-tools button,
     body.hana-tg .hana-tools [data-testid] {
       width: 32px !important;
@@ -372,6 +371,9 @@
       position: relative !important;
       font-size: 0 !important;
     }
+    body.hana-tg .hana-bar [data-testid="dialog-footer-form-send-btn"]:active {
+      transform: scale(.92);
+    }
     body.hana-tg .hana-bar [data-testid="dialog-footer-form-send-btn"]::after {
       content: "➤";
       color: #fff;
@@ -447,6 +449,10 @@
       [data-testid="task-card"].hana-ping,
       [data-testid="dialog-message"],
       [data-testid="conversation-list-item"],
+      .hana-enter-msg,
+      .hana-enter-row,
+      .hana-enter-task,
+      .hana-enter-bar,
       .hana-tools,
       .hana-bar,
       [data-testid="task-card"],
@@ -745,6 +751,11 @@
       el.classList.toggle("hana-out", out);
       el.classList.toggle("hana-in", !out);
     });
+    enterFresh('[data-testid="dialog-message"]', "hana-enter-msg");
+    enterFresh('[data-testid="conversation-list-item"]', "hana-enter-row");
+    enterFresh('[data-testid="task-card"]', "hana-enter-task");
+    enterFresh(".hana-bar", "hana-enter-bar");
+    uiReady = true;
   }
 
   const seen = new Set();
@@ -768,6 +779,14 @@
     });
   }
   let dressQueued = false;
+  let uiReady = false;
+  function enterFresh(sel, cls) {
+    document.querySelectorAll(sel).forEach((el) => {
+      if (el.dataset.hanaEntered) return;
+      el.dataset.hanaEntered = "1";
+      if (uiReady) el.classList.add(cls);
+    });
+  }
   function dressSoon() {
     if (dressQueued) return;
     dressQueued = true;
