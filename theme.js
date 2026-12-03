@@ -1,265 +1,216 @@
-// Messenger skin for helper-app.com. Does not click tasks.
-// Does not rename Chat / Active — the radar still reads those labels.
+// Telegram-dark skin. Colors only. Does not move panels or rename Chat / Active.
 (function () {
   if (window.__HANA_SKIN__) return;
   window.__HANA_SKIN__ = true;
 
   const CSS = `
-    html, :root, body {
-      --bg-primary: 262 32% 7% !important;
-      --bg-secondary: 262 28% 9% !important;
-      --bg-tertiary: 262 18% 14% !important;
-      --bg-input: 262 20% 10% !important;
-      --bg-card: 262 22% 11% !important;
-      --bg-menu-item: 262 16% 16% !important;
-      --bg-user-chat: 338 72% 62% !important;
-      --bg-table-line: 262 14% 16% !important;
-      --bg-dropdown-hover: 262 16% 18% !important;
-      --bg-back: 262 32% 6% !important;
-      --bg-comment-card: 262 18% 15% !important;
-      --text-primary: 30 33% 96% !important;
-      --text-secondary: 280 14% 78% !important;
-      --text-tertiary: 276 10% 64% !important;
-      --text-disabled: 270 8% 46% !important;
-      --border-primary: 0 0% 100% / 0 !important;
-      --border-secondary: 0 0% 100% / 0 !important;
-      --border-tertiary: 0 0% 100% / 0 !important;
-      --primary: 338 86% 72% !important;
-      --secondary: 270 18% 78% !important;
-      --tertiary: 30 30% 96% !important;
-      --ring: 338 70% 70% !important;
-      --violet: 268 40% 74% !important;
-      --white-on-the-dark-bg: 30 33% 96% !important;
-      --icon-color-primary: 30, 30%, 94%, 100% !important;
-      --icon-color-secondary: 280, 12%, 74%, 100% !important;
-      --icon-color-tertiary: 338 70% 74% !important;
-      --icon-color-disabled: 270, 8%, 42%, 100% !important;
-      --task-card-bg: transparent !important;
-      --task-color-mail: #9ec0ea !important;
-      --task-gradient-mail: transparent !important;
-      --task-color-reply: #e7b4ff !important;
-      --task-gradient-reply: transparent !important;
-      --task-color-like-wink: #ffc4a8 !important;
-      --task-gradient-like-wink: transparent !important;
-      --task-color-vip: #ffb0c8 !important;
-      --task-gradient-vip: transparent !important;
-      --task-color-premium: #d7c4ff !important;
-      --task-gradient-premium: transparent !important;
-      --task-color-system: #b7e0c8 !important;
-      --task-gradient-system: transparent !important;
-      --task-color-resend: #c8e0a4 !important;
-      --task-gradient-resend: transparent !important;
-      --task-color-like-wink-paid: #ffb0c8 !important;
-      --task-gradient-like-wink-paid: transparent !important;
-      --task-accent-overdue: #ffb4b4 !important;
-      --task-danger: #ffb4b4 !important;
-      --task-danger-text: #fff1f1 !important;
+    html, :root {
+      --bg-primary: 213 40% 9% !important;
+      --bg-secondary: 210 30% 13% !important;
+      --bg-tertiary: 210 26% 17% !important;
+      --bg-input: 214 22% 18% !important;
+      --bg-card: 210 28% 20% !important;
+      --bg-menu-item: 211 24% 18% !important;
+      --bg-user-chat: 210 47% 32% !important;
+      --bg-table-line: 213 28% 12% !important;
+      --bg-dropdown-hover: 210 47% 32% !important;
+      --bg-back: 213 40% 9% !important;
+      --bg-comment-card: 211 32% 16% !important;
+      --text-primary: 0 0% 100% !important;
+      --text-secondary: 207 16% 72% !important;
+      --text-tertiary: 207 12% 56% !important;
+      --text-disabled: 207 8% 42% !important;
+      --border-primary: 210 16% 28% !important;
+      --border-secondary: 213 24% 16% !important;
+      --border-tertiary: 207 14% 70% !important;
+      --primary: 211 46% 54% !important;
+      --secondary: 211 28% 64% !important;
+      --tertiary: 0 0% 100% !important;
+      --ring: 211 46% 54% !important;
+      --violet: 210 47% 32% !important;
+      --white-on-the-dark-bg: 0 0% 100% !important;
+      --icon-color-primary: 0, 0%, 100%, 100% !important;
+      --icon-color-secondary: 207, 16%, 76%, 100% !important;
+      --icon-color-tertiary: 211 46% 54% !important;
+      --icon-color-disabled: 207, 8%, 42%, 100% !important;
+      --task-card-bg: #202b36 !important;
+      --task-gradient-mail: none !important;
+      --task-gradient-reply: none !important;
+      --task-gradient-like-wink: none !important;
+      --task-gradient-vip: none !important;
+      --task-gradient-premium: none !important;
+      --task-gradient-system: none !important;
+      --task-gradient-resend: none !important;
+      --task-gradient-like-wink-paid: none !important;
+      --task-gradient-management: none !important;
       --gradients-danger: none !important;
       --gradients-successful: none !important;
       --gradients-attention: none !important;
       --gradients-info: none !important;
-      --note-text-default: #f6efe8 !important;
-      --bg-custom-disable-btn-color: 262, 12%, 22%, 40% !important;
+      --bg-custom-disable-btn-color: 211, 18%, 24%, 70% !important;
     }
     html, body {
-      background: #100c18 !important;
-      color: #f6efe8 !important;
-    }
-    body {
-      font-family: "Segoe UI", "Hiragino Maru Gothic ProN", "Yu Gothic UI", sans-serif !important;
-      background:
-        radial-gradient(900px 520px at 50% 42%, rgba(255,120,170,.28), transparent 58%),
-        radial-gradient(700px 420px at 62% 38%, rgba(120,90,255,.22), transparent 60%),
-        radial-gradient(500px 300px at 40% 55%, rgba(255,190,140,.16), transparent 62%),
-        linear-gradient(180deg, #161022 0%, #24162e 42%, #120e1c 100%) !important;
+      background: #0e1621 !important;
+      color: #fff !important;
     }
     [data-testid="navigation-logo-link"] {
-      position: absolute !important;
-      width: 0 !important;
-      min-width: 0 !important;
-      height: 0 !important;
-      overflow: hidden !important;
+      font-size: 0 !important;
+      color: transparent !important;
+    }
+    [data-testid="navigation-logo-link"] img,
+    [data-testid="navigation-logo-link"] svg {
       opacity: 0 !important;
-      pointer-events: none !important;
     }
-    [data-testid="navigation-logo-link"]::after { content: none !important; }
-    header, [class*="bg-bg-secondary"] {
+    .content-body {
+      background-color: #0e1621 !important;
+      background-image: radial-gradient(rgba(255,255,255,.02) 1px, transparent 1px) !important;
+      background-size: 18px 18px !important;
+    }
+    .bg-bg-user-chat {
+      background-color: #2b5278 !important;
+      color: #fff !important;
+      border-radius: 16px 16px 4px 16px !important;
+    }
+    [data-testid="profile-ru-modal-trigger"],
+    [data-testid="profile-tu-modal-trigger"] {
+      background: transparent !important;
+      border-color: transparent !important;
+      box-shadow: none !important;
+    }
+    .hana-money, .hana-balance {
       background: transparent !important;
       border: 0 !important;
       box-shadow: none !important;
     }
-    .hana-balance {
-      border: 0 !important;
-      background: transparent !important;
-      box-shadow: none !important;
-      color: #fff7fb !important;
-      font-weight: 750 !important;
-      font-size: 22px !important;
-      letter-spacing: -0.03em !important;
-      padding: 0 8px !important;
-      animation: hanaBal 2.8s ease-in-out infinite;
-    }
-    @keyframes hanaBal {
-      0%, 100% { text-shadow: 0 0 0 transparent; transform: translateY(0); }
-      50% { text-shadow: 0 0 18px rgba(255,140,180,.85); transform: translateY(-1px); }
-    }
-    .hana-cal {
-      border: 0 !important;
-      background: transparent !important;
-      box-shadow: none !important;
-      color: #f3e7ff !important;
+    .hana-money {
+      width: auto !important;
+      min-width: 0 !important;
+      color: #fff !important;
+      font-size: 13px !important;
       font-weight: 650 !important;
-      animation: hanaCal 3.6s ease-in-out infinite;
     }
-    @keyframes hanaCal {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-2px); }
-    }
-    .hana-row { background: transparent !important; gap: 0 !important; }
-    .hana-col, .hana-stage, .hana-nav {
-      background: transparent !important;
-      border: 0 !important;
-      box-shadow: none !important;
-    }
-    [data-testid="tasks-panel"] {
-      background: linear-gradient(180deg, rgba(12,9,20,.28), rgba(12,9,20,.08)) !important;
-      box-shadow: none !important;
-      border: 0 !important;
-    }
-    .hana-dialogs {
-      background: linear-gradient(180deg, rgba(12,9,20,.22), rgba(12,9,20,.05)) !important;
-    }
-    [data-testid="task-card"],
-    [data-testid="conversation-list-item"] {
-      background: transparent !important;
-      color: #f6efe8 !important;
-      border: 0 !important;
-      border-radius: 18px !important;
-      box-shadow: none !important;
-      outline: none !important;
-      transition: background .22s ease, transform .22s ease !important;
-    }
-    [data-testid="task-card"] {
-      margin: 4px 8px !important;
-      background: rgba(255,255,255,.045) !important;
-    }
-    [data-testid="task-card"][data-hana-kind="mail"] { background: rgba(158,192,234,.12) !important; }
-    [data-testid="task-card"][data-hana-kind="message"] { background: rgba(231,180,255,.12) !important; }
-    [data-testid="task-card"][data-hana-kind="like"] { background: rgba(255,180,150,.12) !important; }
-    [data-testid="task-card"].hana-ping { animation: hanaIn .7s ease both; }
-    @keyframes hanaIn {
-      from { opacity: 0; transform: translateY(10px) scale(.98); }
-      to { opacity: 1; transform: none; }
-    }
-    [data-testid="conversation-list-item"] {
-      margin: 1px 6px !important;
-      animation: hanaIn .45s ease both;
-    }
-    [data-testid="conversation-list-item"]:hover,
-    [data-testid="task-card"]:hover {
-      background: rgba(255,140,180,.16) !important;
-      transform: translateX(4px);
-    }
-    [data-testid="dialogs-list"] { background: transparent !important; }
-    .hana-stage.hana-empty,
-    .hana-stage.hana-empty * {
-      background: transparent !important;
-      background-image: none !important;
-      box-shadow: none !important;
+    .hana-balance { color: #d5e4f2 !important; }
+    [data-testid="operator-navigation-chat"] {
+      background: #2b5278 !important;
+      color: #fff !important;
       border-color: transparent !important;
     }
-    .hana-empty-label {
-      color: #fff !important;
-      font-weight: 650 !important;
-      text-shadow: 0 8px 28px rgba(0,0,0,.55) !important;
+    [data-testid="operator-navigation-sendings"],
+    [data-testid="operator-navigation-whats-new"],
+    [data-testid="operator-navigation-more-dropdown-trigger"] {
       background: transparent !important;
-    }
-    [class*="bg-bg-user-chat"] {
-      background: linear-gradient(180deg, #ff9cbc, #f06d98) !important;
-      color: #2a1020 !important;
-      border: 0 !important;
-      border-radius: 18px 18px 6px 18px !important;
-      box-shadow: 0 8px 24px rgba(240,109,152,.25) !important;
-    }
-    [class*="bg-bg-comment"] {
-      background: rgba(255,255,255,.08) !important;
-      color: #f6efe8 !important;
-      border: 0 !important;
-      border-radius: 18px 18px 18px 6px !important;
-    }
-    input, textarea, [role="combobox"], .cm-content {
-      background: rgba(255,255,255,.06) !important;
-      color: #f6efe8 !important;
-      border: 0 !important;
-      border-radius: 18px !important;
-      box-shadow: none !important;
-    }
-    button, [role="button"] {
-      border-radius: 999px !important;
-      box-shadow: none !important;
-      transition: transform .15s ease, background .2s ease !important;
-    }
-    button:active, [role="button"]:active { transform: scale(.96); }
-    header button, header [role="button"], [data-testid="tasks-panel"] button {
-      background: transparent !important;
-      border: 0 !important;
-      box-shadow: none !important;
-      color: #f6efe8 !important;
+      border-color: transparent !important;
+      color: #8aa0b4 !important;
     }
     [data-testid="select-dialog-type-trigger"],
-    [data-testid="select-dialog-state-trigger"] {
-      background: transparent !important;
-      color: #d9cfe6 !important;
-      border: 0 !important;
-      box-shadow: none !important;
-      font-weight: 700 !important;
+    [data-testid="select-dialog-state-trigger"],
+    [data-testid="select-multichat-trigger"] {
+      background: #242f3d !important;
+      border-color: transparent !important;
+      color: #d7e3ef !important;
+      border-radius: 8px !important;
     }
     [data-testid="select-dialog-type-trigger"].hana-on,
     [data-testid="select-dialog-state-trigger"].hana-on {
+      background: #2b5278 !important;
       color: #fff !important;
-      background: rgba(255,122,162,.28) !important;
-      animation: hanaTab 2.6s ease-in-out infinite;
     }
-    @keyframes hanaTab {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(255,122,162,0); }
-      50% { box-shadow: 0 0 0 6px rgba(255,122,162,.12); }
+    [data-testid="dialogs-search-filter-field"] {
+      background: #242f3d !important;
+      border-color: transparent !important;
+      border-radius: 10px !important;
     }
+    [data-testid="conversation-list-item"] {
+      background: transparent !important;
+      box-shadow: none !important;
+    }
+    [data-testid="conversation-list-item"]:hover {
+      background: #202b36 !important;
+    }
+    [data-testid="conversation-list-item"].hana-current {
+      background: #2b5278 !important;
+    }
+    [data-testid="task-card"] {
+      background-color: #202b36 !important;
+      background-image: none !important;
+      box-shadow: none !important;
+      border: 0 !important;
+    }
+    [data-testid="task-card"]:hover { background-color: #243244 !important; }
+    [data-testid="task-card"].hana-ping { animation: hanaIn .35s ease both; }
+    @keyframes hanaIn { from { opacity: .35; } to { opacity: 1; } }
     [data-testid="dialog-footer-form-send-btn"],
     [data-testid="mail-footer-send-btn"] {
-      background: linear-gradient(180deg, #ffb0c8, #f06d98) !important;
-      color: #2a1020 !important;
+      background: #5288c1 !important;
+      color: #fff !important;
       border: 0 !important;
-      border-radius: 999px !important;
-      font-weight: 750 !important;
+      border-radius: 8px !important;
+      box-shadow: none !important;
     }
-    aside, nav, aside a, nav a, aside button, nav button {
+    [data-testid="dialog-footer-form-send-btn"]:hover,
+    [data-testid="mail-footer-send-btn"]:hover { background: #5d96d1 !important; }
+    [data-testid="emoji-btn"],
+    [data-testid="sticker-btn"],
+    [data-testid="media-btn"],
+    [data-testid="gift-btn"],
+    [data-testid="post-btn"],
+    [data-testid="message-composer-translate"],
+    [data-testid="handle-bookmark-btn"],
+    [data-testid="handle-premium-status-btn"],
+    [data-testid="handle-vip-status-btn"],
+    [data-testid="handle-pin-btn"],
+    [data-testid="show-notes-btn"],
+    [data-testid="open-starred-messages-btn"],
+    [data-testid="open-prior-connection-btn"],
+    [data-testid="actions-trigger"],
+    [data-testid="navigate-to-email-chat-btn"] {
       background: transparent !important;
+      border-color: transparent !important;
+      box-shadow: none !important;
+    }
+    [data-testid="emoji-btn"]:hover,
+    [data-testid="sticker-btn"]:hover,
+    [data-testid="media-btn"]:hover,
+    [data-testid="gift-btn"]:hover,
+    [data-testid="post-btn"]:hover,
+    [data-testid="message-composer-translate"]:hover,
+    [data-testid="handle-bookmark-btn"]:hover,
+    [data-testid="handle-premium-status-btn"]:hover,
+    [data-testid="handle-vip-status-btn"]:hover,
+    [data-testid="handle-pin-btn"]:hover,
+    [data-testid="show-notes-btn"]:hover,
+    [data-testid="navigate-to-email-chat-btn"]:hover {
+      background: rgba(255,255,255,.06) !important;
+    }
+    .message-composer-editor,
+    .text-editor,
+    [data-testid="dialog-footer-block"] textarea,
+    [data-testid="dialog-footer-form"] textarea {
+      background: #242f3d !important;
+      color: #fff !important;
       border: 0 !important;
+      border-radius: 12px !important;
       box-shadow: none !important;
     }
     #hana-dock {
       position: fixed;
-      left: 14px;
-      bottom: 14px;
+      left: 12px;
+      bottom: 12px;
       display: flex;
-      gap: 8px;
+      gap: 6px;
       z-index: 2147483000;
     }
     #hana-dock button {
       border: 0;
-      background: rgba(16,12,24,.55);
-      color: #f6efe8;
-      backdrop-filter: blur(12px);
-      border-radius: 999px;
-      padding: 8px 12px;
-      font: 650 12px "Segoe UI", sans-serif;
+      background: #202b36;
+      color: #d7e3ef;
+      border-radius: 8px;
+      padding: 6px 8px;
+      font: 600 11px "Segoe UI", sans-serif;
       cursor: pointer;
     }
     @media (prefers-reduced-motion: reduce) {
-      .hana-balance, .hana-cal,
-      [data-testid="task-card"].hana-ping,
-      [data-testid="conversation-list-item"],
-      .hana-on { animation: none; }
+      [data-testid="task-card"].hana-ping { animation: none; }
     }
   `;
 
@@ -279,10 +230,10 @@
   function paintToggles() {
     const on = skinOn();
     style.disabled = !on;
-    document.getElementById("hana-skin-toggle").textContent = on ? "вид: мессенджер" : "вид: как было";
+    document.getElementById("hana-skin-toggle").textContent = on ? "вид: тг" : "вид: как было";
     document.getElementById("hana-sound-toggle").textContent = soundOn() ? "звук вкл" : "звук выкл";
     clarify(on);
-    dress(on);
+    dress();
   }
   document.getElementById("hana-skin-toggle").onclick = () => {
     localStorage.setItem("hanaSkinOff", skinOn() ? "1" : "0");
@@ -307,7 +258,6 @@
     warm.volume = 0;
     warm.play().then(() => warm.pause()).catch(() => {});
   }, { once: true, passive: true });
-  function chime() { playChime(); }
 
   const LABEL = {
     "Reply to mail": "Почта",
@@ -333,52 +283,32 @@
       card.dataset.hanaKind = kindOf(raw);
     });
   }
-  function dress(on) {
-    if (!on) return;
+  function dress() {
     const header = document.querySelector("header");
     if (header) {
-      header.querySelectorAll("button, [role='button']").forEach((el) => {
+      header.querySelectorAll("div, button").forEach((el) => {
         const t = (el.innerText || "").replace(/\s+/g, " ").trim();
-        el.classList.toggle("hana-balance", /\$\s*\d/.test(t));
-        el.classList.toggle("hana-cal", /\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/i.test(t) && /\d/.test(t));
+        if (el.clientHeight > 70 || el.clientWidth > 280) return;
+        el.classList.toggle("hana-money", /^Month\b/.test(t) && /Shift/.test(t));
+        el.classList.toggle("hana-balance", el.getAttribute("data-testid") === "profile-user-live-balance-trigger");
       });
     }
     const state = document.querySelector('[data-testid="select-dialog-state-trigger"]');
     const type = document.querySelector('[data-testid="select-dialog-type-trigger"]');
     if (state) state.classList.toggle("hana-on", /\bActive\b/i.test(state.innerText || ""));
     if (type) type.classList.toggle("hana-on", /^Chat\b/i.test((type.innerText || "").trim()));
-    const tasks = document.querySelector('[data-testid="tasks-panel"]');
-    const list = document.querySelector('[data-testid="dialogs-list"]');
-    if (tasks && list) {
-      const row = tasks.parentElement;
-      if (row) {
-        row.classList.add("hana-row");
-        let dialogsCol = list;
-        while (dialogsCol.parentElement && dialogsCol.parentElement !== row) dialogsCol = dialogsCol.parentElement;
-        dialogsCol.classList.add("hana-dialogs");
-        [...row.children].forEach((child) => {
-          if (child === tasks || child === dialogsCol) child.classList.add("hana-col");
-          else child.classList.add("hana-stage");
-        });
-      }
-    }
-    document.querySelectorAll(".hana-stage").forEach((stage) => {
-      const label = [...stage.querySelectorAll("p, span, div, h1, h2, h3")].find((el) => {
-        const t = (el.textContent || "").trim();
-        return /no selected dialogs/i.test(t) && t.length < 80;
-      });
-      stage.classList.toggle("hana-empty", !!label);
-      if (label) label.classList.add("hana-empty-label");
+    const open = (location.pathname.match(/dialog_[0-9_]+/) || [""])[0];
+    document.querySelectorAll('[data-testid="conversation-list-item"]').forEach((el) => {
+      const uid = el.getAttribute("data-dialoguid") || el.getAttribute("data-item-id") || "";
+      el.classList.toggle("hana-current", !!open && uid.indexOf(open) !== -1);
     });
   }
 
   const seen = new Set();
   let armed = false;
   function scan(play) {
-    if (skinOn()) {
-      clarify(true);
-      dress(true);
-    }
+    if (skinOn()) clarify(true);
+    dress();
     document.querySelectorAll('[data-testid="task-card"]').forEach((card) => {
       const labelEl = card.querySelector('[data-testid="task-label-block-label"]');
       const label = (labelEl?.getAttribute("data-hana-raw") || labelEl?.textContent || "").trim();
@@ -388,12 +318,9 @@
       if (seen.has(key)) return;
       seen.add(key);
       if (!play) return;
-      if (/^reply to mail$/i.test(label)) {
+      if (/^reply to mail$/i.test(label) || /^reply to message$/i.test(label)) {
         card.classList.add("hana-ping");
-        chime();
-      } else if (/^reply to message$/i.test(label)) {
-        card.classList.add("hana-ping");
-        chime();
+        playChime();
       }
     });
   }
@@ -403,16 +330,14 @@
     dressQueued = true;
     requestAnimationFrame(() => {
       dressQueued = false;
-      if (skinOn()) dress(true);
+      if (skinOn()) dress();
     });
   }
   function boot() {
     scan(false);
     armed = true;
     const root = document.querySelector('[data-testid="tasks-panel"]') || document.body;
-    new MutationObserver(() => {
-      if (armed) scan(true);
-    }).observe(root, { childList: true, subtree: true });
+    new MutationObserver(() => { if (armed) scan(true); }).observe(root, { childList: true, subtree: true });
     new MutationObserver(() => dressSoon()).observe(document.body, { childList: true, subtree: true });
   }
   paintToggles();

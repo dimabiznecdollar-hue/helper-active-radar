@@ -32,7 +32,7 @@ if (!window.__HELPER_RADAR__) {
       el.id = 'helper-radar-status';
       el.style.cssText = [
         'position:fixed', 'right:16px', 'bottom:16px', 'z-index:2147483646',
-        'background:rgba(16,12,24,.62)', 'color:#f6efe8', 'border:0',
+        'background:rgba(23,33,43,.94)', 'color:#fff', 'border:0',
         'border-radius:999px', 'padding:10px 14px', 'font:650 13px/1.35 Segoe UI,sans-serif',
         'box-shadow:none', 'backdrop-filter:blur(14px)', 'max-width:320px'
       ].join(';');
