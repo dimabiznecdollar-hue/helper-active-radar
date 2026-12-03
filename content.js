@@ -638,6 +638,16 @@ if (!window.__HELPER_RADAR__) {
     return `${dialog.name}|${dialog.her}`.replace(/\s+/g, ' ').trim().toLowerCase();
   }
 
+  function latestOurMessageAt() {
+    let latest = 0;
+    document.querySelectorAll('[data-testid="dialog-message"]').forEach((el) => {
+      if (!el.querySelector('[data-testid="sent-icon"], [data-testid="read-icon"]')) return;
+      const ts = Date.parse(el.getAttribute('data-message-date') || '');
+      if (ts > latest) latest = ts;
+    });
+    return latest;
+  }
+
   async function processViewport(templates, intervalHours, seen) {
     let sent = 0;
     const targets = visibleTargets();
@@ -649,12 +659,19 @@ if (!window.__HELPER_RADAR__) {
       seen.add(person);
       const keys = [`sentp_${person}`, `sent_${dialog.id}`];
       const data = await chrome.storage.local.get(keys);
-      const last = Math.max(data[keys[0]] || 0, data[keys[1]] || 0);
-      if ((Date.now() - last) / 3600000 < intervalHours) continue;
+      const stored = Math.max(data[keys[0]] || 0, data[keys[1]] || 0);
+      if (stored && (Date.now() - stored) / 3600000 < intervalHours) continue;
 
       const opened = await openDialog(dialog.id);
       if (!opened) continue;
-      await sleep(400);
+      await sleep(500);
+      const onScreen = latestOurMessageAt();
+      const last = Math.max(stored, onScreen);
+      if (last && (Date.now() - last) / 3600000 < intervalHours) {
+        await chrome.storage.local.set({ [keys[0]]: last, [keys[1]]: last });
+        setStatus(`Пропуск ${dialog.name}: наше смс было меньше ${intervalHours} ч назад`);
+        continue;
+      }
 
       const idx = Math.floor(Math.random() * templates.length);
       const template = templates[idx];
@@ -668,11 +685,8 @@ if (!window.__HELPER_RADAR__) {
       }
       templates.splice(idx, 1);
       const now = Date.now();
-      await chrome.storage.local.set({
-        [keys[0]]: now,
-        [keys[1]]: now,
-        templatePool: templates
-      });
+      await chrome.storage.local.set({ [keys[0]]: now, [keys[1]]: now });
+      await chrome.storage.local.set({ templatePool: templates });
       sent++;
       setStatus(`Отправлено ${dialog.name}. В пуле ${templates.length}`);
       await sleep(600);
