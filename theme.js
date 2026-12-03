@@ -308,32 +308,14 @@
       background: #17212b !important;
       padding: 8px 10px 12px !important;
     }
-    body.hana-tg .hana-bar {
-      display: flex !important;
-      align-items: center !important;
-      gap: 6px !important;
-      width: 100% !important;
-    }
-    body.hana-tg [data-testid="dialog-footer-form-textarea"] > div:not(.text-editor) {
-      display: none !important;
-    }
-    body.hana-tg .hana-bar [data-testid="dialog-footer-form-textarea"] {
-      flex: 1 1 auto !important;
-      width: auto !important;
-      max-width: none !important;
-      min-width: 120px !important;
-      order: 2;
-    }
-    body.hana-tg [data-testid="dialog-footer-form"] > div:not(.hana-bar) {
-      display: none !important;
-    }
-    body.hana-tg .hana-bar [data-testid="emoji-btn"],
-    body.hana-tg .hana-bar [data-testid="sticker-btn"],
-    body.hana-tg .hana-bar [data-testid="media-btn"],
-    body.hana-tg .hana-bar [data-testid="gift-btn"],
-    body.hana-tg .hana-bar [data-testid="post-btn"],
-    body.hana-tg .hana-bar [data-testid="message-composer-translate"] {
-      order: 1;
+    body.hana-tg [data-testid="emoji-btn"],
+    body.hana-tg [data-testid="sticker-btn"],
+    body.hana-tg [data-testid="media-btn"],
+    body.hana-tg [data-testid="gift-btn"],
+    body.hana-tg [data-testid="post-btn"],
+    body.hana-tg [data-testid="message-composer-translate"] {
+      display: inline-flex !important;
+      visibility: visible !important;
       width: 36px !important;
       height: 36px !important;
       min-width: 36px !important;
@@ -341,48 +323,24 @@
       background: transparent !important;
       border: 0 !important;
       box-shadow: none !important;
-      color: #8ea4b8 !important;
+      color: #d7e3ef !important;
+      pointer-events: auto !important;
     }
-    body.hana-tg .hana-bar [data-testid="message-composer-translate"] {
-      font-size: 0 !important;
-      position: relative !important;
-    }
-    body.hana-tg .hana-bar [data-testid="message-composer-translate"]::after {
-      content: "Aa";
-      font-size: 13px;
-      color: #8ea4b8;
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    body.hana-tg .hana-bar [data-testid="dialog-footer-form-send-btn"] {
-      order: 3;
-      margin-left: auto !important;
-      width: 42px !important;
-      height: 42px !important;
-      min-width: 42px !important;
-      border-radius: 50% !important;
+    body.hana-tg [data-testid="dialog-footer-form-send-btn"] {
+      display: inline-flex !important;
+      visibility: visible !important;
+      pointer-events: auto !important;
+      min-width: 76px !important;
+      height: 36px !important;
+      border-radius: 999px !important;
       background: #5288c1 !important;
-      color: transparent !important;
+      color: #fff !important;
       border: 0 !important;
       box-shadow: none !important;
-      position: relative !important;
-      font-size: 0 !important;
+      font-size: 14px !important;
     }
-    body.hana-tg .hana-bar [data-testid="dialog-footer-form-send-btn"]:active {
-      transform: scale(.92);
-    }
-    body.hana-tg .hana-bar [data-testid="dialog-footer-form-send-btn"]::after {
-      content: "➤";
-      color: #fff;
-      font-size: 16px;
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    body.hana-tg [data-testid="dialog-footer-form-send-btn"]:active {
+      transform: scale(.96);
     }
     body.hana-tg .hana-hide { display: none !important; }
     .message-composer-editor, .text-editor,
@@ -461,7 +419,9 @@
     }
   `;
 
-  document.documentElement.style.setProperty("--hana-art", `url("${chrome.runtime.getURL("hana-girl.jpg")}")`);
+  try {
+    document.documentElement.style.setProperty("--hana-art", `url("${chrome.runtime.getURL("hana-girl.jpg")}")`);
+  } catch (err) {}
   const style = document.createElement("style");
   style.id = "hana-skin";
   style.textContent = CSS;
@@ -627,30 +587,13 @@
     }
   }, true);
 
-  function dressGift() {
-    const btn = document.querySelector('[data-testid="gift-btn"]');
-    if (!btn || btn.querySelector(".hana-gift")) return;
-    btn.innerHTML = '<svg class="hana-gift" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#e7eef6" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="10" width="18" height="10" rx="1.6"></rect><path d="M3 14.5h18M12 10v10"></path><path d="M12 10c-2 0-3.6-1.4-3.6-2.8S10 4.6 12 7.2C14 4.6 15.6 5.6 15.6 7.2S14 10 12 10z"></path></svg>';
-  }
+  function dressGift() {}
 
   function dressComposer() {
-    const form = document.querySelector('[data-testid="dialog-footer-form"]');
-    if (!form) return;
-    let bar = form.querySelector(":scope > .hana-bar");
-    if (!bar) {
-      bar = document.createElement("div");
-      bar.className = "hana-bar";
-      form.appendChild(bar);
-    }
-    BAR.forEach((id) => park(form.querySelector(`[data-testid="${id}"]`), bar));
-    const area = form.querySelector('[data-testid="dialog-footer-form-textarea"]');
-    const send = bar.querySelector('[data-testid="dialog-footer-form-send-btn"]');
-    if (area) {
-      remember(area);
-      if (area.parentElement !== bar) bar.insertBefore(area, send);
-    }
-    const diag = form.querySelector('[data-testid="message-composer-diagnostic"]');
-    if (diag) diag.classList.add("hana-hide");
+    [...BAR, "dialog-footer-form-textarea"].forEach((id) => {
+      document.querySelectorAll(`[data-testid="${id}"]`).forEach(unpark);
+    });
+    document.querySelectorAll(".hana-bar").forEach((el) => el.remove());
   }
 
   function undress() {
