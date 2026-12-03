@@ -6,67 +6,67 @@
 
   const CSS = `
     html, :root, body {
-      --bg-primary: 34 46% 96% !important;
-      --bg-secondary: 30 38% 93% !important;
-      --bg-tertiary: 28 32% 90% !important;
-      --bg-input: 32 40% 95% !important;
-      --bg-card: 36 55% 98% !important;
-      --bg-menu-item: 32 34% 92% !important;
-      --bg-user-chat: 350 42% 92% !important;
-      --bg-table-line: 30 24% 88% !important;
-      --bg-dropdown-hover: 350 36% 90% !important;
-      --bg-back: 34 46% 96% !important;
-      --bg-comment-card: 350 62% 90% !important;
-      --text-primary: 18 28% 16% !important;
-      --text-secondary: 16 14% 32% !important;
-      --text-tertiary: 18 12% 28% !important;
-      --text-disabled: 20 8% 48% !important;
-      --border-primary: 22 18% 74% !important;
-      --border-secondary: 24 16% 82% !important;
-      --border-tertiary: 20 12% 62% !important;
-      --primary: 352 32% 42% !important;
-      --secondary: 18 28% 38% !important;
-      --tertiary: 18 22% 16% !important;
-      --ring: 352 28% 48% !important;
-      --violet: 352 22% 40% !important;
-      --white-on-the-dark-bg: 22 24% 16% !important;
-      --icon-color-primary: 22, 22%, 18%, 100% !important;
-      --icon-color-secondary: 22, 16%, 28%, 100% !important;
-      --icon-color-tertiary: 352 28% 42% !important;
-      --icon-color-disabled: 20, 8%, 52%, 100% !important;
-      --task-card-bg: #fffaf4 !important;
-      --task-color-mail: #3f86b0 !important;
-      --task-gradient-mail: #c5dff0 !important;
-      --task-color-reply: #6a62b0 !important;
-      --task-gradient-reply: #ddd6f3 !important;
-      --task-color-like-wink: #e08a6a !important;
-      --task-gradient-like-wink: #f8d8cc !important;
-      --task-color-vip: #c45b62 !important;
-      --task-gradient-vip: #f3c9cc !important;
-      --task-color-premium: #a15b98 !important;
-      --task-gradient-premium: #f0d0ea !important;
-      --task-color-system: #3f8f78 !important;
-      --task-gradient-system: #d5efe6 !important;
-      --task-color-resend: #6a8f4e !important;
-      --task-gradient-resend: #e3efd4 !important;
-      --task-color-like-wink-paid: #c46b8a !important;
-      --task-gradient-like-wink-paid: #f8d5e2 !important;
-      --task-accent-overdue: #c45b62 !important;
-      --task-danger: #c45b62 !important;
-      --task-danger-text: #3a2a24 !important;
-      --gradients-danger: linear-gradient(90deg, #f6d9d6 0%, #fffaf4 72%) !important;
-      --gradients-successful: linear-gradient(90deg, #dcead8 0%, #fffaf4 72%) !important;
-      --gradients-attention: linear-gradient(90deg, #f3e4c4 0%, #fffaf4 72%) !important;
-      --gradients-info: linear-gradient(90deg, #d5e4f0 0%, #fffaf4 72%) !important;
-      --note-text-default: #2c241e !important;
-      --bg-custom-disable-btn-color: 30, 20%, 88%, 100% !important;
+      --bg-primary: 30 8% 10% !important;
+      --bg-secondary: 30 7% 13% !important;
+      --bg-tertiary: 30 6% 16% !important;
+      --bg-input: 30 6% 12% !important;
+      --bg-card: 30 7% 14% !important;
+      --bg-menu-item: 30 6% 18% !important;
+      --bg-user-chat: 350 8% 20% !important;
+      --bg-table-line: 30 6% 18% !important;
+      --bg-dropdown-hover: 30 6% 20% !important;
+      --bg-back: 30 8% 9% !important;
+      --bg-comment-card: 30 8% 17% !important;
+      --text-primary: 36 24% 92% !important;
+      --text-secondary: 32 12% 76% !important;
+      --text-tertiary: 30 8% 64% !important;
+      --text-disabled: 30 6% 46% !important;
+      --border-primary: 30 8% 26% !important;
+      --border-secondary: 30 6% 20% !important;
+      --border-tertiary: 30 8% 34% !important;
+      --primary: 22 22% 62% !important;
+      --secondary: 30 8% 70% !important;
+      --tertiary: 36 18% 90% !important;
+      --ring: 22 16% 46% !important;
+      --violet: 262 12% 64% !important;
+      --white-on-the-dark-bg: 36 24% 94% !important;
+      --icon-color-primary: 36, 16%, 88%, 100% !important;
+      --icon-color-secondary: 32, 8%, 70%, 100% !important;
+      --icon-color-tertiary: 22 18% 66% !important;
+      --icon-color-disabled: 30, 6%, 40%, 100% !important;
+      --task-card-bg: #221e1b !important;
+      --task-color-mail: #8eb4d4 !important;
+      --task-gradient-mail: #24303a !important;
+      --task-color-reply: #b7a6d6 !important;
+      --task-gradient-reply: #2a2633 !important;
+      --task-color-like-wink: #d2b48a !important;
+      --task-gradient-like-wink: #332c22 !important;
+      --task-color-vip: #d4a0a4 !important;
+      --task-gradient-vip: #332426 !important;
+      --task-color-premium: #c9a4cc !important;
+      --task-gradient-premium: #2e2630 !important;
+      --task-color-system: #8fbfae !important;
+      --task-gradient-system: #22302b !important;
+      --task-color-resend: #a8c48a !important;
+      --task-gradient-resend: #283024 !important;
+      --task-color-like-wink-paid: #d4a0b4 !important;
+      --task-gradient-like-wink-paid: #33262c !important;
+      --task-accent-overdue: #e0a0a0 !important;
+      --task-danger: #e0a0a0 !important;
+      --task-danger-text: #f6e8e6 !important;
+      --gradients-danger: linear-gradient(90deg, #3a2828 0%, #1a1714 78%) !important;
+      --gradients-successful: linear-gradient(90deg, #243028 0%, #1a1714 78%) !important;
+      --gradients-attention: linear-gradient(90deg, #332c20 0%, #1a1714 78%) !important;
+      --gradients-info: linear-gradient(90deg, #24303a 0%, #1a1714 78%) !important;
+      --note-text-default: #ebe6df !important;
+      --bg-custom-disable-btn-color: 30, 6%, 22%, 100% !important;
     }
     html, body {
-      background: #f6f0e8 !important;
-      color: #2c241e !important;
+      background: #141210 !important;
+      color: #ebe6df !important;
     }
     body {
-      font-family: "Yu Gothic", "Hiragino Sans", "Segoe UI", sans-serif !important;
+      font-family: "Segoe UI", "Yu Gothic", system-ui, sans-serif !important;
     }
     [data-testid="navigation-logo-link"] {
       position: relative;
@@ -82,90 +82,100 @@
       left: 0;
       top: 50%;
       transform: translateY(-50%);
-      color: #8d3f4e;
-      font-weight: 700;
-      letter-spacing: 0.22em;
-      font-size: 15px;
+      color: #d9cfc3;
+      font-weight: 650;
+      letter-spacing: 0.18em;
+      font-size: 13px;
       text-transform: lowercase;
     }
     header, [class*="bg-bg-secondary"] {
-      background: linear-gradient(180deg, #fffaf6, #f3e7dc) !important;
-      border-color: rgba(120, 78, 62, 0.16) !important;
+      background: #1a1714 !important;
+      border-color: rgba(255, 236, 214, 0.08) !important;
+      box-shadow: none !important;
     }
     [data-testid="tasks-panel"] {
-      background:
-        linear-gradient(180deg, rgba(255,250,246,0.4), rgba(243,231,220,0.55)),
-        #f7f1ea !important;
-      box-shadow: inset -1px 0 0 rgba(120, 78, 62, 0.12);
+      background: #161311 !important;
+      box-shadow: inset -1px 0 0 rgba(255, 236, 214, 0.06);
     }
     [data-testid="task-card"],
     [data-testid="conversation-list-item"] {
-      border-radius: 16px !important;
-      box-shadow: 0 8px 18px rgba(70, 40, 28, 0.05) !important;
-      border: 1px solid rgba(120, 78, 62, 0.1) !important;
+      background: #221e1b !important;
+      color: #ebe6df !important;
+      border-radius: 12px !important;
+      box-shadow: none !important;
+      border: 1px solid rgba(255, 236, 214, 0.08) !important;
     }
+    [data-testid="task-card"] {
+      border-left: 3px solid #6f675f !important;
+    }
+    [data-testid="task-card"][data-hana-kind="mail"] { border-left-color: #8eb4d4 !important; }
+    [data-testid="task-card"][data-hana-kind="message"] { border-left-color: #b7a6d6 !important; }
+    [data-testid="task-card"][data-hana-kind="like"] { border-left-color: #d2b48a !important; }
     [data-testid="task-card"].hana-ping {
       animation: hanaPulse 1.1s ease-in-out 3;
-      outline: 1px solid rgba(141, 63, 78, 0.45);
+      outline: 1px solid rgba(217, 207, 195, 0.35);
     }
     @keyframes hanaPulse {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-1px); background: #fff5f6 !important; }
+      0%, 100% { transform: none; }
+      50% { background: #2a2622 !important; }
+    }
+    [data-testid="conversation-list-item"]:hover,
+    [data-testid="task-card"]:hover {
+      background: #2a2622 !important;
     }
     [data-testid="dialogs-list"] {
       background: transparent !important;
     }
+    [class*="bg-bg-user-chat"],
+    [class*="bg-bg-comment"] {
+      background: #2a2428 !important;
+      color: #f3eee8 !important;
+    }
     input, textarea, [role="combobox"], .cm-content {
-      background: #fffaf6 !important;
-      color: #2c241e !important;
-      border-radius: 12px !important;
+      background: #1c1916 !important;
+      color: #ebe6df !important;
+      border-radius: 10px !important;
+      border-color: rgba(255, 236, 214, 0.1) !important;
+    }
+    button, [role="button"] {
+      border-radius: 10px !important;
+      box-shadow: none !important;
+    }
+    header button,
+    [data-testid="tasks-panel"] button,
+    [data-testid="select-dialog-type-trigger"],
+    [data-testid="select-dialog-state-trigger"] {
+      background: #2a2622 !important;
+      color: #f3eee8 !important;
+      border: 1px solid rgba(255, 236, 214, 0.12) !important;
     }
     [data-testid="dialog-footer-form-send-btn"],
     [data-testid="mail-footer-send-btn"] {
-      background: #8d3f4e !important;
-      color: #fffaf6 !important;
-      border-radius: 12px !important;
-    }
-    #hana-petals, #hana-dock {
-      position: fixed;
-      pointer-events: none;
-      z-index: 2147483000;
-    }
-    #hana-petals { inset: 0; overflow: hidden; }
-    .hana-petal {
-      position: absolute;
-      top: -12px;
-      width: 9px;
-      height: 12px;
-      border-radius: 80% 0 80% 0;
-      background: rgba(196, 112, 128, 0.55);
-      animation: hanaFall linear infinite;
-    }
-    @keyframes hanaFall {
-      0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
-      12% { opacity: 0.85; }
-      100% { transform: translateY(105vh) rotate(220deg); opacity: 0.15; }
+      background: #8d6a52 !important;
+      color: #fff8f2 !important;
+      border: 0 !important;
+      border-radius: 10px !important;
+      font-weight: 650 !important;
     }
     #hana-dock {
-      left: 14px;
-      bottom: 14px;
+      position: fixed;
+      left: 12px;
+      bottom: 12px;
       display: flex;
       gap: 6px;
-      pointer-events: auto;
+      z-index: 2147483000;
     }
     #hana-dock button {
-      border: 1px solid rgba(120, 78, 62, 0.25);
-      background: rgba(255, 250, 246, 0.92);
-      color: #5c3a34;
+      border: 1px solid rgba(255, 236, 214, 0.14);
+      background: #221e1b;
+      color: #d9cfc3;
       border-radius: 999px;
       padding: 6px 10px;
       font: 600 11px "Segoe UI", sans-serif;
       cursor: pointer;
-      box-shadow: 0 6px 16px rgba(70, 40, 28, 0.12);
     }
-    body.hana-off #hana-petals { display: none; }
     @media (prefers-reduced-motion: reduce) {
-      .hana-petal, [data-testid="task-card"].hana-ping { animation: none; }
+      [data-testid="task-card"].hana-ping { animation: none; }
     }
   `;
 
@@ -176,23 +186,14 @@
 
   const petals = document.createElement('div');
   petals.id = 'hana-petals';
-  for (let i = 0; i < 14; i++) {
-    const p = document.createElement('span');
-    p.className = 'hana-petal';
-    p.style.left = (i * 7 + (i % 3) * 4) + '%';
-    p.style.animationDuration = (11 + (i % 5) * 2.2) + 's';
-    p.style.animationDelay = (-i * 1.3) + 's';
-    p.style.opacity = String(0.35 + (i % 4) * 0.12);
-    if (i % 2) p.style.background = 'rgba(232, 176, 160, 0.7)';
-    petals.appendChild(p);
-  }
+  petals.hidden = true;
   document.body.appendChild(petals);
 
   const dock = document.createElement('div');
   dock.id = 'hana-dock';
   dock.innerHTML = '<button type="button" id="hana-skin-toggle">вид</button><button type="button" id="hana-sound-toggle">звук</button>';
   dock.querySelectorAll('button').forEach((btn) => {
-    btn.style.cssText = 'border:1px solid rgba(120,78,62,.3);background:#fffaf6;color:#5c3a34;border-radius:999px;padding:6px 10px;font:600 11px Segoe UI,sans-serif;cursor:pointer;box-shadow:0 6px 16px rgba(70,40,28,.12)';
+    btn.style.cssText = 'border:1px solid rgba(255,236,214,.14);background:#221e1b;color:#d9cfc3;border-radius:999px;padding:6px 10px;font:600 11px Segoe UI,sans-serif;cursor:pointer';
   });
   document.body.appendChild(dock);
 
@@ -202,9 +203,10 @@
   function paintToggles() {
     const on = skinOn();
     style.disabled = !on;
-    petals.style.display = on ? '' : 'none';
-    document.getElementById('hana-skin-toggle').textContent = on ? 'вид: hana' : 'вид: как было';
+    petals.hidden = true;
+    document.getElementById('hana-skin-toggle').textContent = on ? 'вид: ночь' : 'вид: как было';
     document.getElementById('hana-sound-toggle').textContent = soundOn() ? 'звук вкл' : 'звук выкл';
+    clarify(on);
   }
   document.getElementById('hana-skin-toggle').onclick = () => {
     localStorage.setItem('hanaSkinOff', skinOn() ? '1' : '0');
@@ -246,12 +248,39 @@
     });
   }
 
+  const LABEL = {
+    'Reply to mail': 'Почта',
+    'Reply to message': 'Сообщение',
+    'Liked/Winked paid': 'Лайк платный',
+    'Liked/Winked': 'Лайк',
+    'Winked': 'Винк'
+  };
+  function kindOf(raw) {
+    if (/mail/i.test(raw)) return 'mail';
+    if (/message/i.test(raw)) return 'message';
+    if (/like|wink/i.test(raw)) return 'like';
+    return 'other';
+  }
+  function clarify(on) {
+    document.querySelectorAll('[data-testid="task-card"]').forEach((card) => {
+      const el = card.querySelector('[data-testid="task-label-block-label"]');
+      if (!el) return;
+      const raw = el.getAttribute('data-hana-raw') || el.textContent.trim();
+      if (!el.getAttribute('data-hana-raw')) el.setAttribute('data-hana-raw', raw);
+      const next = on ? (LABEL[raw] || raw) : raw;
+      if (el.textContent !== next) el.textContent = next;
+      card.dataset.hanaKind = kindOf(raw);
+    });
+  }
+
   const seen = new Set();
   let armed = false;
   function scan(play) {
+    if (skinOn()) clarify(true);
     const cards = document.querySelectorAll('[data-testid="task-card"]');
     cards.forEach((card) => {
-      const label = (card.querySelector('[data-testid="task-label-block-label"]')?.textContent || '').trim();
+      const labelEl = card.querySelector('[data-testid="task-label-block-label"]');
+      const label = (labelEl?.getAttribute('data-hana-raw') || labelEl?.textContent || '').trim();
       const names = [...card.querySelectorAll('[data-testid="user-badge-profile-name"]')].map((n) => n.textContent.trim()).join('|');
       const preview = (card.querySelector('[data-testid="task-card-preview"]')?.textContent || '').trim().slice(0, 80);
       const key = label + '|' + names + '|' + preview;
