@@ -634,15 +634,22 @@ if (!window.__HELPER_RADAR__) {
     await sleep(1000);
   }
 
+  function personKey(dialog) {
+    return `${dialog.name}|${dialog.her}`.replace(/\s+/g, ' ').trim().toLowerCase();
+  }
+
   async function processViewport(templates, intervalHours, seen) {
     let sent = 0;
     const targets = visibleTargets();
     for (const dialog of targets) {
       if (!isRunning || !templates.length) break;
-      if (seen.has(dialog.id)) continue;
+      const person = personKey(dialog);
+      if (seen.has(dialog.id) || seen.has(person)) continue;
       seen.add(dialog.id);
-      const key = `sent_${dialog.id}`;
-      const last = (await chrome.storage.local.get(key))[key] || 0;
+      seen.add(person);
+      const keys = [`sentp_${person}`, `sent_${dialog.id}`];
+      const data = await chrome.storage.local.get(keys);
+      const last = Math.max(data[keys[0]] || 0, data[keys[1]] || 0);
       if ((Date.now() - last) / 3600000 < intervalHours) continue;
 
       const opened = await openDialog(dialog.id);
@@ -660,7 +667,12 @@ if (!window.__HELPER_RADAR__) {
         continue;
       }
       templates.splice(idx, 1);
-      await chrome.storage.local.set({ [key]: Date.now(), templatePool: templates });
+      const now = Date.now();
+      await chrome.storage.local.set({
+        [keys[0]]: now,
+        [keys[1]]: now,
+        templatePool: templates
+      });
       sent++;
       setStatus(`Отправлено ${dialog.name}. В пуле ${templates.length}`);
       await sleep(600);
