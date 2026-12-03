@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Helper Active Radar",
-  "version": "3.3.0",
+  "version": "3.4.0",
   "description": "Telegram-скин helper-app.com и радар Chat Active до конца списка.",
   "permissions": ["activeTab", "scripting", "storage", "alarms"],
   "host_permissions": ["https://helper-app.com/*"],

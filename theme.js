@@ -243,11 +243,6 @@
       border: 0 !important;
       border-radius: 16px 16px 4px 16px !important;
       box-shadow: none !important;
-      max-width: min(680px, 82%) !important;
-      margin-left: auto !important;
-      padding: 8px 12px 4px !important;
-      line-height: 1.45 !important;
-      font-size: 15px !important;
     }
     [class*="bg-bg-comment"] {
       background: #182533 !important;
@@ -317,6 +312,59 @@
       font-weight: 700 !important;
       min-width: 72px !important;
       margin-left: 8px !important;
+    }
+
+    [data-testid="dialog-message"] {
+      align-items: stretch !important;
+    }
+    [data-testid="dialog-message"] .bg-bg-card.dialog-font-size,
+    [data-testid="dialog-message"] .bg-bg-user-chat.dialog-font-size,
+    .break-words.bg-bg-card,
+    .break-words.bg-bg-user-chat {
+      width: fit-content !important;
+      max-width: min(560px, 100%) !important;
+      word-break: normal !important;
+      overflow-wrap: break-word !important;
+      white-space: pre-wrap !important;
+      line-height: 1.45 !important;
+      padding: 8px 12px !important;
+      box-shadow: none !important;
+    }
+    [data-testid="dialog-message"] .bg-bg-card.dialog-font-size,
+    .break-words.bg-bg-card {
+      background: #182533 !important;
+      color: #e7eef6 !important;
+      border-radius: 16px 16px 16px 4px !important;
+    }
+    [data-testid="dialog-message"] .bg-bg-user-chat.dialog-font-size,
+    .break-words.bg-bg-user-chat {
+      background: #2b5278 !important;
+      color: #fff !important;
+      border-radius: 16px 16px 4px 16px !important;
+    }
+    [data-testid="dialogs-list"],
+    [data-testid="dialogs-list"] *,
+    .overflow-auto,
+    .overflow-y-auto {
+      scrollbar-width: thin;
+      scrollbar-color: #3e5770 transparent;
+    }
+    [data-testid="dialogs-list"]::-webkit-scrollbar,
+    .overflow-auto::-webkit-scrollbar,
+    .overflow-y-auto::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    [data-testid="dialogs-list"]::-webkit-scrollbar-thumb,
+    .overflow-auto::-webkit-scrollbar-thumb,
+    .overflow-y-auto::-webkit-scrollbar-thumb {
+      background: #3e5770;
+      border-radius: 99px;
+    }
+    [data-testid="dialogs-list"]::-webkit-scrollbar-track,
+    .overflow-auto::-webkit-scrollbar-track,
+    .overflow-y-auto::-webkit-scrollbar-track {
+      background: transparent;
     }
 
     #hana-dock { display: contents; }
