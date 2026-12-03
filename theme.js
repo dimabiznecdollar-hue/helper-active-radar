@@ -50,6 +50,16 @@
       --bg-custom-disable-btn-color: 211, 18%, 24%, 70% !important;
     }
     html, body { background: #0b141a !important; color: #e9edef !important; }
+    body.hana-tg,
+    body.hana-tg *,
+    body.hana-tg *::before,
+    body.hana-tg *::after {
+      border-width: 0 !important;
+      border-style: none !important;
+      outline: none !important;
+      box-shadow: none !important;
+    }
+    body.hana-tg hr { display: none !important; }
     body.hana-tg header {
       background: #1f2c34 !important;
       border: 0 !important;
