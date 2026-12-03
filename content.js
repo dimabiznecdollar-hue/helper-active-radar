@@ -32,7 +32,7 @@ if (!window.__HELPER_RADAR__) {
       el.id = 'helper-radar-status';
       el.style.cssText = [
         'position:fixed', 'right:16px', 'bottom:16px', 'z-index:2147483646',
-        'background:rgba(23,33,43,.94)', 'color:#fff', 'border:0',
+        'background:#17212b', 'color:#e7eef6', 'border:0',
         'border-radius:999px', 'padding:10px 14px', 'font:650 13px/1.35 Segoe UI,sans-serif',
         'box-shadow:none', 'backdrop-filter:blur(14px)', 'max-width:320px'
       ].join(';');
@@ -550,20 +550,25 @@ if (!window.__HELPER_RADAR__) {
   function listScroller() {
     const list = dialogsList();
     if (!list) return null;
-    let node = list.parentElement;
-    while (node && node !== document.body) {
-      if (node.scrollHeight > node.clientHeight + 30) return node;
+    const found = [];
+    let node = list;
+    while (node && node !== document.documentElement) {
+      const oy = getComputedStyle(node).overflowY;
+      if ((oy === 'auto' || oy === 'scroll' || oy === 'overlay') && node.scrollHeight > node.clientHeight + 4) {
+        found.push(node);
+      }
       node = node.parentElement;
     }
-    return list;
+    return found[0] || list;
   }
 
-  async function ensureChatActive() {
+  async function ensureChatActive(config) {
+    const want = config && config.mode === 'vip' ? 'VIP' : 'Active';
     const state = document.querySelector('[data-testid="select-dialog-state-trigger"]');
-    if (state && !/Active/i.test(state.innerText || '')) {
+    if (state && !(new RegExp(want, 'i').test(state.innerText || ''))) {
       state.click();
       await sleep(350);
-      const opt = Array.from(document.querySelectorAll('[role="option"]')).find((o) => (o.innerText || '').trim() === 'Active');
+      const opt = Array.from(document.querySelectorAll('[role="option"]')).find((o) => (o.innerText || '').trim() === want);
       if (opt) opt.click();
       await sleep(700);
     }
@@ -634,44 +639,22 @@ if (!window.__HELPER_RADAR__) {
     await sleep(1000);
   }
 
-  function personKey(dialog) {
-    return `${dialog.name}|${dialog.her}`.replace(/\s+/g, ' ').trim().toLowerCase();
-  }
-
-  function latestOurMessageAt() {
-    let latest = 0;
-    document.querySelectorAll('[data-testid="dialog-message"]').forEach((el) => {
-      if (!el.querySelector('[data-testid="sent-icon"], [data-testid="read-icon"]')) return;
-      const ts = Date.parse(el.getAttribute('data-message-date') || '');
-      if (ts > latest) latest = ts;
-    });
-    return latest;
-  }
-
   async function processViewport(templates, intervalHours, seen) {
     let sent = 0;
     const targets = visibleTargets();
     for (const dialog of targets) {
       if (!isRunning || !templates.length) break;
-      const person = personKey(dialog);
-      if (seen.has(dialog.id) || seen.has(person)) continue;
-      seen.add(dialog.id);
-      seen.add(person);
-      const keys = [`sentp_${person}`, `sent_${dialog.id}`];
-      const data = await chrome.storage.local.get(keys);
-      const stored = Math.max(data[keys[0]] || 0, data[keys[1]] || 0);
-      if (stored && (Date.now() - stored) / 3600000 < intervalHours) continue;
+      if (seen.has(dialog.id)) continue;
+      const key = `sent_${dialog.id}`;
+      const last = (await chrome.storage.local.get(key))[key] || 0;
+      if ((Date.now() - last) / 3600000 < intervalHours) {
+        seen.add(dialog.id);
+        continue;
+      }
 
       const opened = await openDialog(dialog.id);
       if (!opened) continue;
-      await sleep(500);
-      const onScreen = latestOurMessageAt();
-      const last = Math.max(stored, onScreen);
-      if (last && (Date.now() - last) / 3600000 < intervalHours) {
-        await chrome.storage.local.set({ [keys[0]]: last, [keys[1]]: last });
-        setStatus(`Пропуск ${dialog.name}: наше смс было меньше ${intervalHours} ч назад`);
-        continue;
-      }
+      await sleep(400);
 
       const idx = Math.floor(Math.random() * templates.length);
       const template = templates[idx];
@@ -683,15 +666,31 @@ if (!window.__HELPER_RADAR__) {
         setStatus(`Не вставилось: ${dialog.name}`);
         continue;
       }
+      seen.add(dialog.id);
       templates.splice(idx, 1);
-      const now = Date.now();
-      await chrome.storage.local.set({ [keys[0]]: now, [keys[1]]: now });
-      await chrome.storage.local.set({ templatePool: templates });
+      await chrome.storage.local.set({ [key]: Date.now(), templatePool: templates });
       sent++;
       setStatus(`Отправлено ${dialog.name}. В пуле ${templates.length}`);
       await sleep(600);
     }
     return sent;
+  }
+
+  async function nudgeDown(scroller) {
+    const list = dialogsList();
+    const items = list ? [...list.querySelectorAll('[data-testid="conversation-list-item"]')] : [];
+    const last = items[items.length - 1];
+    if (last && last.scrollIntoView) last.scrollIntoView({ block: 'end', inline: 'nearest' });
+    const step = Math.max(72, Math.floor((scroller.clientHeight || 360) * 0.42));
+    const before = scroller.scrollTop;
+    const next = Math.min(scroller.scrollHeight, before + step);
+    scroller.scrollTop = next;
+    scroller.dispatchEvent(new Event('scroll', { bubbles: true }));
+    try {
+      scroller.dispatchEvent(new WheelEvent('wheel', { deltaY: step, bubbles: true, cancelable: true }));
+    } catch (e) {}
+    await sleep(420);
+    return scroller.scrollTop > before + 1;
   }
 
   async function walkList(templates, intervalHours, seen) {
@@ -701,20 +700,19 @@ if (!window.__HELPER_RADAR__) {
       return 0;
     }
     scroller.scrollTop = 0;
-    await sleep(400);
+    scroller.dispatchEvent(new Event('scroll', { bubbles: true }));
+    await sleep(450);
     let total = 0;
     let idle = 0;
-    let last = -1;
-    while (isRunning && templates.length && idle < 3) {
-      total += await processViewport(templates, intervalHours, seen);
-      if (scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 24) break;
-      scroller.scrollTop += Math.max(240, Math.floor(scroller.clientHeight * 0.65));
-      await sleep(550);
-      if (scroller.scrollTop === last) idle++;
-      else {
-        idle = 0;
-        last = scroller.scrollTop;
-      }
+    while (isRunning && templates.length && idle < 6) {
+      const before = seen.size;
+      const batch = await processViewport(templates, intervalHours, seen);
+      total += batch;
+      const atEnd = scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 8;
+      const moved = await nudgeDown(scroller);
+      if (!moved && atEnd && seen.size === before) idle++;
+      else idle = 0;
+      setStatus(`Active: видно ${visibleTargets().length}, отмечено ${seen.size}`);
     }
     return total;
   }
@@ -728,7 +726,7 @@ if (!window.__HELPER_RADAR__) {
         isRunning = false;
         return;
       }
-      await ensureChatActive();
+      await ensureChatActive(config);
       let templates = await getTemplates();
       const intervalHours = Number(config.interval) || 3;
       const seen = new Set();

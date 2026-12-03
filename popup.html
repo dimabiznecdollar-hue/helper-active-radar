@@ -6,10 +6,10 @@
   <style>
     :root {
       --bg: #0e1621;
-      --ink: #ffffff;
+      --ink: #e7eef6;
       --muted: #8aa0b4;
-      --gold: #5288c1;
-      --gold-2: #6ab3f3;
+      --gold: #6ab2f2;
+      --gold-2: #d6e8f8;
       --line: rgba(82, 136, 193, 0.35);
     }
     * { box-sizing: border-box; }
@@ -20,8 +20,8 @@
       color: var(--ink);
       font-family: "Segoe UI", "Avenir Next", sans-serif;
       background:
-        radial-gradient(700px 320px at 0% 0%, rgba(82,136,193,.28), transparent 55%),
-        radial-gradient(500px 280px at 100% 0%, rgba(43,82,120,.45), transparent 50%),
+        linear-gradient(180deg, rgba(18,14,24,.2), rgba(18,14,24,.72)),
+        url("mural.jpg") center/cover no-repeat,
         var(--bg);
     }
     canvas, .flash {
@@ -161,7 +161,7 @@
       <div class="live"><span class="dot"></span> Chat Active</div>
     </div>
     <h1>Radar</h1>
-    <p class="sub">3000 байтов. В конце всегда вопрос: да или нет, или выбор из двух. Смайлики в начале. Имя не в каждой.</p>
+    <p class="sub">Синяя тема как в Telegram. Радар идёт по Chat Active до самого низа, не останавливается на первых.</p>
     <label>Свои байты, если нужны. {name} мужчина, {her} девушка</label>
     <textarea id="templates" placeholder="Можно оставить пустым. В пуле уже 4000 разных"></textarea>
     <div class="row">
