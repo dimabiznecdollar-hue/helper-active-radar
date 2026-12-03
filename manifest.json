@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Helper Active Radar",
+  "version": "1.2.0",
+  "description": "Chat Active radar for helper-app.com",
+  "permissions": ["activeTab", "scripting", "storage", "alarms"],
+  "host_permissions": ["https://helper-app.com/*"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Helper Active Radar"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://helper-app.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
