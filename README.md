@@ -1,4 +1,4 @@
-# Helper Active Radar 3.1.0
+# Helper Active Radar 3.1.1
 
 Скин-мессенджер для helper-app.com и радар Chat Active.
 

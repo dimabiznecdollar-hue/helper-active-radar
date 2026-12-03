@@ -31,10 +31,10 @@ if (!window.__HELPER_RADAR__) {
       el = document.createElement('div');
       el.id = 'helper-radar-status';
       el.style.cssText = [
-        'position:fixed', 'right:18px', 'bottom:18px', 'z-index:2147483647',
-        'background:rgba(8,9,14,.94)', 'color:#f6f1e7', 'border:1px solid rgba(231,179,90,.5)',
-        'border-radius:16px', 'padding:12px 14px', 'font:500 13px/1.4 Segoe UI,sans-serif',
-        'box-shadow:0 12px 40px rgba(0,0,0,.45)', 'max-width:300px', 'letter-spacing:.01em'
+        'position:fixed', 'right:16px', 'bottom:16px', 'z-index:2147483646',
+        'background:rgba(16,12,24,.62)', 'color:#f6efe8', 'border:0',
+        'border-radius:999px', 'padding:10px 14px', 'font:650 13px/1.35 Segoe UI,sans-serif',
+        'box-shadow:none', 'backdrop-filter:blur(14px)', 'max-width:320px'
       ].join(';');
       document.body.appendChild(el);
     }
