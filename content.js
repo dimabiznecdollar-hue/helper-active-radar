@@ -41,7 +41,7 @@ if (!window.__HELPER_RADAR__) {
     el.textContent = text;
   }
 
-  const POOL_VERSION = 7;
+  const POOL_VERSION = 8;
 
   function firstName(raw) {
     const clean = String(raw || '').replace(/[,|]/g, ' ').replace(/\s+/g, ' ').trim();
@@ -100,12 +100,12 @@ if (!window.__HELPER_RADAR__) {
       'are you the jealous type, yes or no',
       'would you spank me for this text, yes or no',
       'do you want the cute me or the horny me',
-      'church on Sunday or me in your bed',
-      'would you skip church for me, yes or no',
-      'do you pray at night or think about a woman',
-      'God first or me first tonight',
+      'do you go to church often, yes or no',
+      'are you a church person, or only on holidays',
+      'do you pray, yes or no',
+      'does faith matter to you in a couple, yes or no',
       'does wanting sex make me a bad woman, yes or no',
-      'can I be a church girl and a bedroom girl, yes or no',
+      'if our faiths were different, could we still be together, yes or no',
       'dark chocolate or me, what do you want more',
       'chocolate in bed or just me',
       'would you kiss chocolate off my lips, yes or no',
@@ -450,16 +450,23 @@ if (!window.__HELPER_RADAR__) {
     const out = [];
     let i = 0;
     while (out.length < 3000 && i < 200000) {
-      const hook = hooks[i % hooks.length];
       const turn = Math.floor(i / hooks.length);
       let q = bank[turn % bank.length];
+      const faithQ = /church|pray|faith|religion|religious/i.test(q);
+      const calm = ['', '{name}, ', 'hey {name}, ', "I'm {her}. ", '{name}, I\'m {her}. ', 'hey, ', 'cute question, ', 'honest one, '];
+      const hook = faithQ ? calm[i % calm.length] : hooks[i % hooks.length];
       if ((turn + (i % hooks.length)) % 5 === 0) q = q.toUpperCase();
-      const a = emos[(i + 2) % emos.length];
-      const b = emos[(i + 9) % emos.length];
-      let msg = `${a}${b} ${hook}${q}?`;
+      const soft = ['🙂', '🙏', '💛', '☺️', '🤍', '😊'];
+      const a = faithQ ? soft[i % soft.length] : emos[(i + 2) % emos.length];
+      const b = faithQ ? soft[(i + 3) % soft.length] : emos[(i + 9) % emos.length];
+      let msg = `${a} ${hook}${q}? ${b}`;
       msg = msg.replace(/\s+/g, ' ').replace(/\s+\?/g, '?').trim();
-      const banned = /\b(fuck|cock|pussy|cum|dick|anal|ocean|panda|photo|picture|pic|gaze)\b/i.test(msg) || /your girl/i.test(msg) || msg.includes('...') || msg.includes('…');
-      if (!seen.has(msg) && /\?$/.test(msg) && !banned && msg.length >= 28 && msg.length <= 220) {
+      const banned = /\b(fuck|cock|pussy|cum|dick|anal|ocean|panda|photo|picture|pic|gaze)\b/i.test(msg)
+        || /your girl/i.test(msg)
+        || /church on sunday or me|skip church|god first|bedroom girl|bed or church|after church|sin a little|sunday dress/i.test(msg)
+        || msg.includes('...')
+        || msg.includes('…');
+      if (!seen.has(msg) && /\? \S+$/u.test(msg) && !banned && msg.length >= 28 && msg.length <= 220) {
         seen.add(msg);
         out.push(msg);
       }
