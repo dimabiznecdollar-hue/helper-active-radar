@@ -5,50 +5,165 @@
   <title>Helper Active Radar</title>
   <style>
     :root {
-      --bg: #07080d;
-      --card: rgba(16, 18, 27, 0.86);
-      --line: rgba(231, 179, 90, 0.28);
-      --text: #f4f0e6;
-      --muted: #9a9488;
-      --gold: #e7b35a;
-      --gold-2: #f3d7a1;
+      --bg: #05060c;
+      --ink: #f4efe4;
+      --muted: #9c968a;
+      --gold: #e4c27a;
+      --gold-2: #f8e7c4;
+      --line: rgba(228, 194, 122, 0.35);
     }
     * { box-sizing: border-box; }
     html, body { margin: 0; }
     body {
-      width: 380px;
-      min-height: 520px;
-      padding: 18px 16px 16px;
-      color: var(--text);
-      font-family: "Segoe UI", sans-serif;
-      background: var(--bg);
-      overflow: hidden;
+      width: 400px;
+      min-height: 640px;
+      color: var(--ink);
+      font-family: "Segoe UI", "Avenir Next", sans-serif;
+      background:
+        radial-gradient(900px 420px at 10% -10%, rgba(90, 120, 255, 0.18), transparent 55%),
+        radial-gradient(700px 380px at 110% 0%, rgba(228, 194, 122, 0.16), transparent 50%),
+        var(--bg);
     }
-    canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
-    .flash { position: fixed; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(255,255,255,0.16), transparent 42%); opacity: 0; }
-    main { position: relative; z-index: 2; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 16px; }
-    .kicker { margin: 0; color: var(--gold); letter-spacing: 0.16em; font-size: 10px; text-transform: uppercase; }
-    h1 { margin: 4px 0 12px; font-size: 22px; font-weight: 600; letter-spacing: -0.03em; }
-    label { display: block; margin: 10px 0 6px; color: var(--muted); font-size: 12px; }
-    textarea, input, select { width: 100%; border: 1px solid rgba(255,255,255,0.08); background: rgba(7, 8, 13, 0.72); color: var(--text); border-radius: 12px; padding: 10px 12px; font: 13px/1.4 "Segoe UI", sans-serif; }
-    textarea { height: 72px; resize: none; }
-    textarea:focus, input:focus, select:focus { outline: none; border-color: var(--gold); }
+    canvas, .flash {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    canvas { z-index: 0; }
+    .flash {
+      z-index: 1;
+      background: linear-gradient(180deg, rgba(255,255,255,0.22), transparent 46%);
+      opacity: 0;
+    }
+    main {
+      position: relative;
+      z-index: 2;
+      margin: 16px;
+      padding: 18px 16px 16px;
+      border-radius: 22px;
+      background: rgba(10, 12, 18, 0.72);
+      border: 1px solid var(--line);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.06);
+      backdrop-filter: blur(10px);
+    }
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .live {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--gold);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #d7ffe8;
+      box-shadow: 0 0 12px #9dffc7;
+      animation: pulse 1.8s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 0.45; transform: scale(0.85); }
+      50% { opacity: 1; transform: scale(1); }
+    }
+    h1 {
+      margin: 10px 0 4px;
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: -0.04em;
+    }
+    .sub {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    label {
+      display: block;
+      margin: 12px 0 6px;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    textarea, input, select {
+      width: 100%;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(5, 6, 12, 0.72);
+      color: var(--ink);
+      border-radius: 14px;
+      padding: 11px 12px;
+      font: 13px/1.45 "Segoe UI", sans-serif;
+    }
+    textarea { height: 78px; resize: none; }
+    textarea:focus, input:focus, select:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
     .row { display: flex; gap: 10px; }
     .row > div { flex: 1; }
-    .check { display: flex; align-items: center; gap: 8px; margin-top: 12px; color: var(--text); font-size: 13px; }
-    button { width: 100%; margin-top: 12px; border: 0; border-radius: 12px; padding: 12px; font: 600 14px "Segoe UI", sans-serif; cursor: pointer; color: #1a1206; background: linear-gradient(180deg, var(--gold-2), var(--gold)); }
-    #stop { margin-top: 8px; color: var(--text); background: transparent; border: 1px solid rgba(255,255,255,0.12); }
-    .status { min-height: 18px; margin-top: 10px; text-align: center; color: var(--gold-2); font-size: 12px; }
+    .check {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 14px;
+      color: var(--ink);
+      font-size: 13px;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    button {
+      width: 100%;
+      margin-top: 14px;
+      border: 0;
+      border-radius: 14px;
+      padding: 13px;
+      font: 600 14px "Segoe UI", sans-serif;
+      cursor: pointer;
+      color: #1a1408;
+      background: linear-gradient(180deg, var(--gold-2), var(--gold));
+      box-shadow: 0 8px 24px rgba(228, 194, 122, 0.22);
+    }
+    button:hover { filter: brightness(1.06); }
+    #stop {
+      margin-top: 8px;
+      color: var(--ink);
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.14);
+      box-shadow: none;
+    }
+    .status {
+      min-height: 18px;
+      margin-top: 12px;
+      text-align: center;
+      color: var(--gold-2);
+      font-size: 12px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      canvas, .flash, .dot { animation: none; }
+    }
   </style>
 </head>
 <body>
   <canvas id="sky"></canvas>
   <div class="flash" id="flash"></div>
   <main>
-    <p class="kicker">Chat Active</p>
+    <div class="top">
+      <div class="live"><span class="dot"></span> Chat Active</div>
+    </div>
     <h1>Radar</h1>
+    <p class="sub">Только правая колонка, Chat Active. Пропускает Saved, корону и VIP. Имена мужчины и девушки встают сами.</p>
     <label>Свои байты, если нужны. {name} мужчина, {her} девушка</label>
-    <textarea id="templates" placeholder="Каждая заготовка с новой строки"></textarea>
+    <textarea id="templates" placeholder="Можно оставить пустым. В пуле уже 4000 разных"></textarea>
     <div class="row">
       <div>
         <label>Интервал, часы</label>
