@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Helper Active Radar",
-  "version": "3.3.2",
+  "version": "3.3.3",
   "description": "Мессенджер-скин helper-app.com и живые байты для Chat Active.",
   "permissions": ["activeTab", "scripting", "storage", "alarms"],
   "host_permissions": ["https://helper-app.com/*"],

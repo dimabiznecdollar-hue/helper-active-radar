@@ -59,10 +59,17 @@
     body.hana-tg header > div {
       display: flex !important;
       align-items: center !important;
-      gap: 16px !important;
+      justify-content: space-between !important;
+      gap: 6px !important;
       height: 52px !important;
-      padding: 0 18px !important;
+      padding: 0 14px !important;
       grid-template-columns: none !important;
+      width: 100% !important;
+    }
+    body.hana-tg header > div > * { flex-shrink: 0 !important; }
+    body.hana-tg [data-hana-col="chat"] button {
+      border-color: transparent !important;
+      box-shadow: none !important;
     }
     [data-testid="navigation-logo-link"] { font-size: 0 !important; color: transparent !important; width: 28px !important; min-width: 28px !important; overflow: hidden !important; }
     [data-testid="navigation-logo-link"] img, [data-testid="navigation-logo-link"] svg { opacity: 0 !important; }
@@ -90,14 +97,26 @@
     }
     body.hana-tg [data-testid="assigned-profiles-counter"],
     body.hana-tg .hana-money,
-    body.hana-tg .hana-balance {
+    body.hana-tg .hana-balance,
+    body.hana-tg [data-testid="profile-user-live-balance-trigger"] {
       background: transparent !important;
       border: 0 !important;
       box-shadow: none !important;
-      color: #fff !important;
+      color: #e8eef5 !important;
       height: auto !important;
-      padding: 0 4px !important;
+      padding: 0 2px !important;
+      font-weight: 600 !important;
+      opacity: 1 !important;
     }
+    body.hana-tg [data-testid="assigned-profiles-counter"] {
+      font-size: 13px !important;
+      letter-spacing: .01em !important;
+      color: #f2f6fb !important;
+    }
+    body.hana-tg header svg {
+      opacity: 1 !important;
+    }
+    body.hana-tg .hana-spacer { display: none !important; }
     body.hana-tg .hana-spacer { flex: 1 1 auto; min-width: 12px; }
     body.hana-tg .hana-counts {
       display: flex;
@@ -193,22 +212,28 @@
       box-shadow: none !important;
     }
     body.hana-tg .hana-tools {
-      position: absolute;
-      top: 8px;
-      right: 230px;
-      left: auto;
-      transform: none;
-      z-index: 20;
+      position: static;
       display: flex;
-      gap: 2px;
+      gap: 0;
       align-items: center;
-      background: rgba(23,33,43,.92);
-      border-radius: 999px;
-      padding: 2px 4px;
+      background: transparent;
+      padding: 0;
       width: max-content;
       max-width: 340px;
-      overflow: hidden;
-      flex-wrap: nowrap;
+      flex: 0 0 auto;
+    }
+    body.hana-tg .hana-flat {
+      background: transparent !important;
+      background-color: transparent !important;
+      border-color: transparent !important;
+      box-shadow: none !important;
+    }
+    body.hana-tg .hana-bar [data-testid="gift-btn"] svg { opacity: 0 !important; }
+    body.hana-tg .hana-bar [data-testid="gift-btn"] {
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d7e6f5' stroke-width='1.7' stroke-linejoin='round'><rect x='3' y='10' width='18' height='10' rx='1.5'/><path d='M3 14h18M12 10v10M12 10c-2.2 0-4-1.6-4-3.2S9.2 4 12 7c2.8-3 4-1.2 4 .8S14.2 10 12 10z'/></svg>") !important;
+      background-repeat: no-repeat !important;
+      background-position: center !important;
+      background-size: 18px 18px !important;
     }
     body.hana-tg .hana-tools button,
     body.hana-tg .hana-tools [data-testid] {
@@ -435,13 +460,16 @@
   }
 
   function dressTools() {
-    const chat = document.querySelector('[data-hana-col="chat"]');
-    if (!chat) return;
-    let box = chat.querySelector(":scope > .hana-tools");
+    const header = document.querySelector("header > div");
+    if (!header) return;
+    let box = header.querySelector(":scope > .hana-tools");
     if (!box) {
       box = document.createElement("div");
       box.className = "hana-tools";
-      chat.appendChild(box);
+      const bal = header.querySelector('[data-testid="profile-user-live-balance-trigger"]');
+      const holder = bal ? [...header.children].find((child) => child.contains(bal)) : null;
+      if (holder) header.insertBefore(box, holder);
+      else header.appendChild(box);
     }
     TOOLS.forEach((id) => park(document.querySelector(`[data-testid="${id}"]`), box));
     trimBox(box, TOOLS);
@@ -469,6 +497,19 @@
     }
     COUNTS.forEach((id) => park(document.querySelector(`[data-testid="${id}"]`), slot));
     trimBox(slot, COUNTS);
+  }
+
+  function flattenChips() {
+    const chat = document.querySelector('[data-hana-col="chat"]');
+    if (!chat) return;
+    chat.querySelectorAll("div, button").forEach((el) => {
+      if (el.classList.contains("hana-tools") || el.closest(".hana-tools") || el.closest(".hana-bar")) return;
+      const r = el.getBoundingClientRect();
+      if (r.top > 120 || r.top < 48 || r.height < 20 || r.height > 56 || r.width < 28 || r.width > 220) return;
+      const cs = getComputedStyle(el);
+      const boxed = parseFloat(cs.borderTopWidth) > 0 || parseFloat(cs.borderLeftWidth) > 0 || (cs.boxShadow && cs.boxShadow !== "none");
+      if (boxed) el.classList.add("hana-flat");
+    });
   }
 
   function dressComposer() {
@@ -561,6 +602,7 @@
       dressTools();
       dressTop();
       dressComposer();
+      flattenChips();
     } catch (err) {
       console.error(err);
     }
