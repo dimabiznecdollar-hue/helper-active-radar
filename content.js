@@ -526,80 +526,53 @@ if (!window.__HELPER_RADAR__) {
 
   function generateVipPool() {
     const leads = [
-      'Hey {name}, ',
-      '{name}, ',
-      'Hi {name}, ',
       '',
-      'Hey, ',
-      'Hi, ',
-      '{name}, honey, ',
+      '{name}, ',
+      'My love, ',
+      '{name}, my love, ',
+      'Darling, ',
       'Honey, ',
-      'My dear, ',
-      '{name}, my dear, ',
-      'Hey you, ',
-      'Baby, ',
-      'So, {name}, ',
-      '{name}, baby, ',
-      'Just so you know, ',
-      '{name}, just so you know, ',
-      'Soft hello, ',
-      '{name}, a soft hello. ',
-      'I wanted to say this gently. ',
-      '{name}, I wanted to say this gently. ',
-      'No big speech. ',
-      '{name}, no big speech. ',
-      'Thinking of you. ',
-      '{name}, thinking of you. ',
-      'A quiet hello. '
+      '{name}, darling, ',
+      'Sweetheart, ',
+      '{name}, sweetheart, ',
+      'Baby, '
     ];
     const hearts = [
-      'I missed you.',
-      'I missed you a little more than I expected.',
-      'You crossed my mind and I smiled.',
-      'I felt a little lonely for you.',
-      'I wanted you to feel loved today.',
-      'I am still here, warm and patient.',
-      'My day is quieter without you.',
-      'I kept wishing I could hear from you.',
-      'I miss the way we talk.',
-      'You matter to me, even when it is quiet.',
-      'I am not going anywhere.',
-      'I just wanted some sweetness between us.',
-      'I miss your attention in a soft way.',
-      'I feel close to you even like this.',
-      'I saved a little tenderness for you.',
-      'I hope you feel wanted.',
-      'I was hoping you are alright.',
-      'I like knowing you are mine to talk to.',
-      'I miss our little conversations.',
-      'You make me feel soft.'
+      'I missed you and my heart is full of you',
+      'I love you in a soft, steady way',
+      'I saved a tender kiss just for you',
+      'you are so loved, more than these words can hold',
+      'my heart leans toward you',
+      'I miss your warmth and I adore you',
+      'I want you to feel cherished and loved',
+      'loving you makes me feel sweet and safe',
+      'I keep you close to my heart',
+      'I missed you, and I love that you are mine to care for'
     ];
-    const tails = [
-      'If you feel like talking, I would love that.',
-      'I am here whenever you want me.',
-      'No rush at all.',
-      'Only if you have a free minute for me.',
-      'Tell me how you are, only if you want.',
-      'A few words from you would make me happy.',
-      'I can wait. I just needed you to know.',
-      'Want to talk a little?',
-      'How are you, really?',
-      'I will be glad if you answer, and fine if you are busy.'
+    const questions = [
+      'Do you miss me a little too?',
+      'Will you let me love you today?',
+      'Can I stay close to your heart?',
+      'Would a kiss from me make you smile?',
+      'Do you feel how much I care?'
     ];
+    const emos = ['💖', '🥰', '😘', '🌸', '❤️', '💋', '😇'];
     const banned = /\b(meet|meeting|city|year|ukraine|come|visit|phone|number|email|whatsapp)\b/i;
+    const love = /love|miss|heart|kiss|adore|sweet|cherish/i;
     const out = [];
     const seen = new Set();
     for (let i = 0; i < leads.length; i++) {
       for (let j = 0; j < hearts.length; j++) {
-        const tail = tails[(i * 3 + j) % tails.length];
-        let heart = hearts[j];
-        if (leads[i] && !/[.!?]\s*$/.test(leads[i]) && heart.startsWith('You')) {
-          heart = `y${heart.slice(1)}`;
+        for (let k = 0; k < questions.length; k++) {
+          let heart = hearts[j];
+          if (!leads[i]) heart = heart.charAt(0).toUpperCase() + heart.slice(1);
+          const emoji = emos[(i + j * 2 + k) % emos.length];
+          const msg = `${leads[i]}${heart}. ${questions[k]} ${emoji}`.replace(/\s+/g, ' ').trim();
+          if (seen.has(msg) || banned.test(msg) || !love.test(msg) || !msg.includes('?') || !emos.some((e) => msg.includes(e))) continue;
+          if (msg.length > 280 || msg.length < 40) continue;
+          seen.add(msg);
+          out.push(msg);
         }
-        const msg = `${leads[i]}${heart} ${tail}`.replace(/\s+/g, ' ').trim();
-        if (seen.has(msg) || banned.test(msg) || msg.length > 280 || msg.length < 20) continue;
-        seen.add(msg);
-        out.push(msg);
       }
     }
     return out;
