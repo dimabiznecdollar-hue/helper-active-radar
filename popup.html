@@ -134,6 +134,12 @@
       box-shadow: none;
     }
     button:hover { filter: brightness(1.06); }
+    #vip {
+      margin-top: 8px;
+      color: #0e1621;
+      background: #d6e8f8;
+      box-shadow: none;
+    }
     #stop {
       margin-top: 8px;
       color: var(--ink);
@@ -161,7 +167,7 @@
       <div class="live"><span class="dot"></span> Chat Active</div>
     </div>
     <h1>Radar</h1>
-    <p class="sub">Синяя тема как в Telegram. Радар идёт по Chat Active до самого низа, не останавливается на первых.</p>
+    <p class="sub">Active идёт по чатам до низа. VIP отдельно: офлайн, тихие больше часа, раз в сутки, без давки.</p>
     <label>Свои байты, если нужны. {name} мужчина, {her} девушка</label>
     <textarea id="templates" placeholder="Можно оставить пустым. В пуле уже 4000 разных"></textarea>
     <div class="row">
@@ -173,12 +179,15 @@
         <label>Колонка</label>
         <select id="mode">
           <option value="active">Chat Active</option>
-          <option value="vip">Chat VIP</option>
         </select>
       </div>
     </div>
     <label class="check"><input type="checkbox" id="autoRefresh" checked> Обновлять Online два раза</label>
-    <button id="start" type="button">Запустить</button>
+    <button id="start" type="button">Запустить Active</button>
+    <button id="vip" type="button">Прописать VIP</button>
+    <label>VIP не трогать. ID или имя, через пробел</label>
+    <input id="vipSkip" value="145689070 Maxx">
+    <label class="check"><input type="checkbox" id="vipDaily" checked> Повторять VIP раз в сутки</label>
     <button id="stop" type="button">Остановить</button>
     <div class="status" id="status">Готов</div>
   </main>

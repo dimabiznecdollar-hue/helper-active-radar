@@ -19,6 +19,7 @@ if (!window.__HELPER_RADAR__) {
       setStatus('Остановлено');
     }
     if (msg.action === 'runRadar' && !isRunning) runRadar(msg.config || {});
+    if (msg.action === 'runVip' && !isRunning) runVip(msg.config || {});
   });
 
   function sleep(ms) {
@@ -521,6 +522,89 @@ if (!window.__HELPER_RADAR__) {
     return out;
   }
 
+  const VIP_SKIP_HARD = ['145689070', 'maxx'];
+
+  function generateVipPool() {
+    const leads = [
+      'Hey {name}, ',
+      '{name}, ',
+      'Hi {name}, ',
+      '',
+      'Hey, ',
+      'Hi, ',
+      '{name}, honey, ',
+      'Honey, ',
+      'My dear, ',
+      '{name}, my dear, ',
+      'Hey you, ',
+      'Baby, ',
+      'So, {name}, ',
+      '{name}, baby, ',
+      'Just so you know, ',
+      '{name}, just so you know, ',
+      'Soft hello, ',
+      '{name}, a soft hello. ',
+      'I wanted to say this gently. ',
+      '{name}, I wanted to say this gently. ',
+      'No big speech. ',
+      '{name}, no big speech. ',
+      'Thinking of you. ',
+      '{name}, thinking of you. ',
+      'A quiet hello. '
+    ];
+    const hearts = [
+      'I missed you.',
+      'I missed you a little more than I expected.',
+      'You crossed my mind and I smiled.',
+      'I felt a little lonely for you.',
+      'I wanted you to feel loved today.',
+      'I am still here, warm and patient.',
+      'My day is quieter without you.',
+      'I kept wishing I could hear from you.',
+      'I miss the way we talk.',
+      'You matter to me, even when it is quiet.',
+      'I am not going anywhere.',
+      'I just wanted some sweetness between us.',
+      'I miss your attention in a soft way.',
+      'I feel close to you even like this.',
+      'I saved a little tenderness for you.',
+      'I hope you feel wanted.',
+      'I was hoping you are alright.',
+      'I like knowing you are mine to talk to.',
+      'I miss our little conversations.',
+      'You make me feel soft.'
+    ];
+    const tails = [
+      'If you feel like talking, I would love that.',
+      'I am here whenever you want me.',
+      'No rush at all.',
+      'Only if you have a free minute for me.',
+      'Tell me how you are, only if you want.',
+      'A few words from you would make me happy.',
+      'I can wait. I just needed you to know.',
+      'Want to talk a little?',
+      'How are you, really?',
+      'I will be glad if you answer, and fine if you are busy.'
+    ];
+    const banned = /\b(meet|meeting|city|year|ukraine|come|visit|phone|number|email|whatsapp)\b/i;
+    const out = [];
+    const seen = new Set();
+    for (let i = 0; i < leads.length; i++) {
+      for (let j = 0; j < hearts.length; j++) {
+        const tail = tails[(i * 3 + j) % tails.length];
+        let heart = hearts[j];
+        if (leads[i] && !/[.!?]\s*$/.test(leads[i]) && heart.startsWith('You')) {
+          heart = `y${heart.slice(1)}`;
+        }
+        const msg = `${leads[i]}${heart} ${tail}`.replace(/\s+/g, ' ').trim();
+        if (seen.has(msg) || banned.test(msg) || msg.length > 280 || msg.length < 20) continue;
+        seen.add(msg);
+        out.push(msg);
+      }
+    }
+    return out;
+  }
+
   async function getTemplates() {
     const data = await chrome.storage.local.get(['templatePool', 'poolVersion', 'templates', 'extraStamp']);
     let pool;
@@ -599,9 +683,10 @@ if (!window.__HELPER_RADAR__) {
       .filter((d) => d.id && d.name && !d.skip);
   }
 
-  async function openDialog(id) {
+  async function openDialog(id, opts) {
     const el = dialogsList()?.querySelector(`[data-dialoguid="${id}"], [data-item-id="${id}"]`);
-    if (!el || hasSkipBadge(el)) return false;
+    if (!el) return false;
+    if (!opts?.allowVip && hasSkipBadge(el)) return false;
     el.click();
     for (let i = 0; i < 12; i++) {
       if (location.href.includes(id.replace('dialog_', '')) || document.querySelector('.cm-content')) {
@@ -676,12 +761,12 @@ if (!window.__HELPER_RADAR__) {
     return sent;
   }
 
-  async function nudgeDown(scroller) {
+  async function nudgeDown(scroller, stepPx) {
     const list = dialogsList();
     const items = list ? [...list.querySelectorAll('[data-testid="conversation-list-item"]')] : [];
     const last = items[items.length - 1];
     if (last && last.scrollIntoView) last.scrollIntoView({ block: 'end', inline: 'nearest' });
-    const step = Math.max(72, Math.floor((scroller.clientHeight || 360) * 0.42));
+    const step = stepPx || Math.max(72, Math.floor((scroller.clientHeight || 360) * 0.42));
     const before = scroller.scrollTop;
     const next = Math.min(scroller.scrollHeight, before + step);
     scroller.scrollTop = next;
@@ -745,6 +830,195 @@ if (!window.__HELPER_RADAR__) {
     } catch (err) {
       console.error(err);
       setStatus('Ошибка радара, смотри консоль');
+    }
+    isRunning = false;
+  }
+
+  function vipSkipKeys(extra) {
+    const more = String(extra || '').split(/[\s,;]+/).map((s) => s.trim().toLowerCase()).filter(Boolean);
+    return [...new Set([...VIP_SKIP_HARD.map((s) => s.toLowerCase()), ...more])];
+  }
+
+  function rowBlob(el) {
+    const attrs = [...el.attributes].map((a) => `${a.name}=${a.value}`).join(' ');
+    return `${attrs} ${el.innerText || ''}`.toLowerCase();
+  }
+
+  function isSkippedVip(name, el, skips) {
+    const blob = rowBlob(el);
+    const who = firstName(name).toLowerCase();
+    return skips.some((key) => {
+      if (!key) return false;
+      if (/^\d+$/.test(key)) return blob.includes(key);
+      const safe = key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      return who === key || new RegExp(`\\b${safe}\\b`, 'i').test(blob);
+    });
+  }
+
+  function activityHours(el) {
+    const bits = [];
+    el.querySelectorAll('span, time').forEach((n) => {
+      if (n.children.length) return;
+      const t = (n.textContent || '').trim();
+      if (t && t.length <= 20) bits.push(t);
+    });
+    const leaf = bits.join(' ');
+    const rel = (text) => {
+      if (!text) return null;
+      const mins = text.match(/(?:^|[^\w])(\d{1,3})\s*m(?:in(?:ute)?s?)?(?:$|[^\w])/i);
+      if (mins) return Number(mins[1]) / 60;
+      const hours = text.match(/(?:^|[^\w])(\d{1,2})\s*h(?:r|rs|our|ours)?(?:$|[^\w])/i);
+      if (hours) return Number(hours[1]);
+      const days = text.match(/(?:^|[^\w])(\d{1,3})\s*d(?:ay|ays)?(?:$|[^\w])/i);
+      if (days) return Number(days[1]) * 24;
+      if (/\byesterday\b/i.test(text)) return 30;
+      if (/\b(just now|now)\b/i.test(text)) return 0;
+      if (/\b\d{1,2}[./]\d{1,2}\b/.test(text)) return 48;
+      return null;
+    };
+    const fromLeaf = rel(leaf);
+    if (fromLeaf != null) return fromLeaf;
+    const fromAll = rel(el.innerText || '');
+    if (fromAll != null) return fromAll;
+    const clock = leaf.match(/\b(\d{1,2}):(\d{2})\b/);
+    if (!clock) return null;
+    const now = new Date();
+    const dt = new Date();
+    dt.setHours(Number(clock[1]), Number(clock[2]), 0, 0);
+    let diff = (now - dt) / 3600000;
+    if (diff < 0) diff += 24;
+    return diff;
+  }
+
+  function rowOnline(el) {
+    const nodes = el.querySelectorAll('*');
+    for (const n of nodes) {
+      const bag = `${n.getAttribute?.('title') || ''} ${n.getAttribute?.('aria-label') || ''} ${n.getAttribute?.('data-testid') || ''} ${n.className || ''}`;
+      if (/\bonline\b/i.test(bag) && !/offline/i.test(bag)) return true;
+    }
+    return false;
+  }
+
+  function vipTargets(skips) {
+    const list = dialogsList();
+    if (!list) return [];
+    return Array.from(list.querySelectorAll('[data-testid="conversation-list-item"]'))
+      .map((el) => ({
+        id: el.getAttribute('data-dialoguid') || el.getAttribute('data-item-id'),
+        name: (el.querySelector('[data-testid="conversation-list-item-ru-name"]')?.textContent || '').trim(),
+        her: (el.querySelector('[data-testid="conversation-list-item-tu-name"]')?.textContent || '').trim(),
+        el,
+        skipped: false
+      }))
+      .filter((d) => d.id && d.name)
+      .map((d) => ({ ...d, skipped: isSkippedVip(d.name, d.el, skips) }));
+  }
+
+  async function ensureVipList() {
+    await ensureChatActive({ mode: 'vip' });
+    const sw = document.querySelector('[data-testid="dialogs-switch-online"]');
+    if (!sw) return;
+    const aria = (sw.getAttribute('aria-checked') || '').toLowerCase();
+    const state = (sw.getAttribute('data-state') || '').toLowerCase();
+    const input = sw.querySelector('input');
+    const on = aria === 'true' || state === 'checked' || state === 'on' || !!(input && input.checked);
+    if (on) {
+      sw.click();
+      await sleep(800);
+    }
+  }
+
+  async function processVipViewport(templates, skips, seen) {
+    let sent = 0;
+    const scroller = listScroller();
+    const keep = scroller ? scroller.scrollTop : 0;
+    for (const dialog of vipTargets(skips)) {
+      if (!isRunning || !templates.length) break;
+      if (seen.has(dialog.id)) continue;
+      if (dialog.skipped || rowOnline(dialog.el)) {
+        seen.add(dialog.id);
+        continue;
+      }
+      const hours = activityHours(dialog.el);
+      if (hours != null && hours < 1) {
+        seen.add(dialog.id);
+        continue;
+      }
+      const key = `vipSent_${dialog.id}`;
+      const last = (await chrome.storage.local.get(key))[key] || 0;
+      if (Date.now() - last < 24 * 3600000) {
+        seen.add(dialog.id);
+        continue;
+      }
+      const opened = await openDialog(dialog.id, { allowVip: true });
+      if (!opened) continue;
+      await sleep(400);
+      const template = templates[Math.floor(Math.random() * templates.length)];
+      const message = template
+        .replace(/\{name\}/gi, firstName(dialog.name) || dialog.name)
+        .replace(/\{her\}/gi, firstName(dialog.her) || '');
+      const ok = await typeAndSend(message);
+      if (scroller && Math.abs(scroller.scrollTop - keep) > 30) scroller.scrollTop = keep;
+      if (!ok) {
+        setStatus(`Не вставилось: ${dialog.name}`);
+        continue;
+      }
+      seen.add(dialog.id);
+      await chrome.storage.local.set({ [key]: Date.now() });
+      sent++;
+      setStatus(`VIP: ${dialog.name}. Отправлено ${sent}, просмотрено ${seen.size}`);
+      await sleep(500);
+    }
+    return sent;
+  }
+
+  async function walkVip(templates, skips, seen) {
+    const scroller = listScroller();
+    if (!scroller) {
+      setStatus('Список VIP не найден. Открой Dialogs.');
+      return 0;
+    }
+    scroller.scrollTop = 0;
+    scroller.dispatchEvent(new Event('scroll', { bubbles: true }));
+    await sleep(500);
+    let total = 0;
+    let idle = 0;
+    while (isRunning && idle < 16) {
+      const before = seen.size;
+      const at = scroller.scrollTop;
+      total += await processVipViewport(templates, skips, seen);
+      const atEnd = scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 8;
+      const moved = await nudgeDown(scroller, 68);
+      if (!moved && atEnd && seen.size === before && scroller.scrollTop <= at + 1) idle++;
+      else idle = 0;
+      setStatus(`VIP вниз: видно ${vipTargets(skips).length}, отмечено ${seen.size}, писем ${total}`);
+    }
+    return total;
+  }
+
+  async function runVip(config) {
+    isRunning = true;
+    setStatus('VIP: открываю Chat VIP, Online выключаю');
+    try {
+      if (!dialogsList()) {
+        setStatus('Нет правой колонки. Открой вкладку Dialogs.');
+        isRunning = false;
+        return;
+      }
+      await ensureVipList();
+      const templates = generateVipPool();
+      if (templates.length < 500) {
+        setStatus(`VIP заготовок ${templates.length}, нужно 500. Остановилась.`);
+        isRunning = false;
+        return;
+      }
+      const skips = vipSkipKeys(config.vipSkip);
+      const seen = new Set();
+      const total = await walkVip(templates, skips, seen);
+      setStatus(`VIP готово. Отправлено: ${total}. Пропущено свежих, онлайн и исключений: ${seen.size - total}`);
+    } catch (err) {
+      console.error(err);
+      setStatus('Ошибка VIP, смотри консоль');
     }
     isRunning = false;
   }
