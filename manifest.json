@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Helper Active Radar",
-  "version": "3.15.0",
-  "description": "Радар Active и VIP. Светлый кабинет на всю ширину.",
+  "version": "3.16.0",
+  "description": "Радар Active и VIP. Тёплый кабинет, своя колонка чата и шрифты.",
   "permissions": [
     "activeTab",
     "scripting",
@@ -37,7 +37,10 @@
       "resources": [
         "hana-girl.jpg",
         "active.txt",
-        "vip.txt"
+        "vip.txt",
+        "outfit-400.ttf",
+        "outfit-600.ttf",
+        "literata-400.ttf"
       ],
       "matches": [
         "https://helper-app.com/*"
