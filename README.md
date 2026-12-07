@@ -1,4 +1,4 @@
-# Helper Active Radar 3.13.0
+# Helper Active Radar 3.14.0
 
 Скин как Telegram для helper-app.com. Радар Active и VIP сидит в расширении.
 
