@@ -1,39 +1,39 @@
-// WhatsApp-like paint. Does not move site buttons. Does not rename Chat / Active.
+// Soft flat skin over one anime picture. Messages keep two colors. Does not rename Chat / Active.
 (function () {
   if (window.__HANA_SKIN__) return;
   window.__HANA_SKIN__ = true;
 
   const CSS = `
     html, :root {
-      --bg-primary: 200 21% 8% !important;
-      --bg-secondary: 192 19% 11% !important;
-      --bg-tertiary: 196 15% 15% !important;
-      --bg-input: 196 14% 16% !important;
-      --bg-card: 192 16% 13% !important;
-      --bg-menu-item: 196 14% 16% !important;
-      --bg-user-chat: 168 100% 18% !important;
-      --bg-table-line: 200 14% 8% !important;
-      --bg-dropdown-hover: 168 30% 16% !important;
-      --bg-back: 200 21% 8% !important;
-      --bg-comment-card: 196 14% 13% !important;
-      --text-primary: 180 7% 93% !important;
-      --text-secondary: 200 8% 62% !important;
-      --text-tertiary: 200 6% 48% !important;
-      --text-disabled: 200 4% 36% !important;
-      --border-primary: 200 8% 12% !important;
-      --border-secondary: 200 8% 10% !important;
-      --border-tertiary: 200 6% 18% !important;
-      --primary: 168 100% 33% !important;
-      --secondary: 168 24% 48% !important;
+      --bg-primary: 270 16% 10% !important;
+      --bg-secondary: 270 16% 10% !important;
+      --bg-tertiary: 270 16% 10% !important;
+      --bg-input: 270 16% 10% !important;
+      --bg-card: 270 16% 10% !important;
+      --bg-menu-item: 270 16% 10% !important;
+      --bg-back: 270 16% 10% !important;
+      --bg-comment-card: 270 16% 10% !important;
+      --bg-table-line: 270 16% 10% !important;
+      --bg-dropdown-hover: 270 14% 16% !important;
+      --bg-user-chat: 345 24% 46% !important;
+      --text-primary: 330 30% 96% !important;
+      --text-secondary: 320 12% 74% !important;
+      --text-tertiary: 320 8% 62% !important;
+      --text-disabled: 320 6% 46% !important;
+      --border-primary: 270 16% 10% !important;
+      --border-secondary: 270 16% 10% !important;
+      --border-tertiary: 270 16% 10% !important;
+      --primary: 340 22% 72% !important;
+      --secondary: 270 10% 70% !important;
       --tertiary: 0 0% 100% !important;
-      --ring: 168 100% 33% !important;
-      --violet: 168 100% 18% !important;
-      --white-on-the-dark-bg: 0 0% 100% !important;
-      --icon-color-primary: 0, 0%, 100%, 100% !important;
-      --icon-color-secondary: 200, 8%, 70%, 100% !important;
-      --icon-color-tertiary: 168 100% 33% !important;
-      --icon-color-disabled: 200, 4%, 36%, 100% !important;
-      --task-card-bg: #1f2c34 !important;
+      --ring: 340 18% 70% !important;
+      --violet: 270 16% 10% !important;
+      --white-on-the-dark-bg: 330 30% 96% !important;
+      --icon-color-primary: 330, 20%, 94%, 100% !important;
+      --icon-color-secondary: 320, 10%, 74%, 100% !important;
+      --icon-color-tertiary: 340, 18%, 78%, 100% !important;
+      --icon-color-disabled: 320, 6%, 46%, 100% !important;
+      --task-card-bg: transparent !important;
       --task-gradient-mail: none !important;
       --task-gradient-reply: none !important;
       --task-gradient-like-wink: none !important;
@@ -47,9 +47,20 @@
       --gradients-successful: none !important;
       --gradients-attention: none !important;
       --gradients-info: none !important;
-      --bg-custom-disable-btn-color: 211, 18%, 24%, 70% !important;
+      --bg-custom-disable-btn-color: 270, 16%, 10%, 0% !important;
+      --hana-ink: #16121c;
+      --hana-rose: #8d6674;
+      --hana-slate: #3e4a60;
     }
-    html, body { background: #0b141a !important; color: #e9edef !important; }
+    html {
+      background-color: var(--hana-ink) !important;
+      background-image: linear-gradient(180deg, rgba(22,18,28,.58), rgba(22,18,28,.72)), var(--hana-art) !important;
+      background-size: cover !important;
+      background-position: center 18% !important;
+      background-attachment: fixed !important;
+      background-repeat: no-repeat !important;
+    }
+    html, body { background-color: transparent !important; color: #f6eef3 !important; }
     body.hana-tg,
     body.hana-tg *,
     body.hana-tg *::before,
@@ -59,11 +70,31 @@
       outline: none !important;
       box-shadow: none !important;
     }
-    body.hana-tg hr { display: none !important; }
-    body.hana-tg header {
-      background: #1f2c34 !important;
-      border: 0 !important;
+    body.hana-tg hr,
+    body.hana-tg [class*="divide-"] > * { border-color: transparent !important; }
+    body.hana-tg header,
+    body.hana-tg header > *,
+    body.hana-tg [data-hana-row="1"],
+    body.hana-tg [data-hana-col="dialogs"],
+    body.hana-tg [data-hana-col="dialogs"] > div,
+    body.hana-tg [data-hana-col="chat"],
+    body.hana-tg [data-hana-col="tasks"],
+    body.hana-tg [data-testid="tasks-panel"],
+    body.hana-tg [data-testid="task-card"],
+    body.hana-tg [data-testid="dialog-footer-block"],
+    body.hana-tg [data-testid="dialogs-list"],
+    body.hana-tg .content-body,
+    body.hana-tg main,
+    body.hana-tg [class*="bg-"]:not(.bg-green-500):not(.bg-bg-user-chat) {
+      background: transparent !important;
+      background-color: transparent !important;
+      background-image: none !important;
       box-shadow: none !important;
+    }
+    body.hana-tg .bg-green-500,
+    body.hana-tg [class*="bg-green"] {
+      background-color: #9dc7b2 !important;
+      background-image: none !important;
     }
     [data-testid="navigation-logo-link"] { font-size: 0 !important; color: transparent !important; width: 28px !important; min-width: 28px !important; overflow: hidden !important; }
     [data-testid="navigation-logo-link"] img, [data-testid="navigation-logo-link"] svg { opacity: 0 !important; }
@@ -72,47 +103,28 @@
     body.hana-tg [data-testid="operator-navigation-whats-new"],
     body.hana-tg [data-testid="operator-navigation-more-dropdown-trigger"] {
       background: transparent !important;
-      border: 0 !important;
-      color: #8696a0 !important;
-      border-radius: 999px !important;
+      color: #cbbcc6 !important;
+      border-radius: 0 !important;
       height: 32px !important;
-      box-shadow: none !important;
     }
     body.hana-tg [data-testid="operator-navigation-chat"] {
-      background: #00a884 !important;
-      color: #111b21 !important;
+      background: transparent !important;
+      color: #fff7f4 !important;
     }
     body.hana-tg [data-testid="profile-user-live-balance-trigger"],
     body.hana-tg .hana-money,
-    body.hana-tg .hana-balance {
-      background: transparent !important;
-      background-color: transparent !important;
-      border: 0 !important;
-      box-shadow: none !important;
-      color: #ffffff !important;
-      height: auto !important;
-      padding: 0 !important;
-      font-size: 14px !important;
-      font-weight: 700 !important;
-      letter-spacing: .01em !important;
-      line-height: 1.2 !important;
-      opacity: 1 !important;
-    }
+    body.hana-tg .hana-balance,
     body.hana-tg [data-testid="assigned-profiles-counter"],
     body.hana-tg [data-testid="assigned-profiles-counter"] * {
       background: transparent !important;
       background-color: transparent !important;
-      border: 0 !important;
+      color: #f6eef3 !important;
+      height: auto !important;
+      padding: 0 !important;
       box-shadow: none !important;
-      color: #d7e3ef !important;
-      font-size: 13px !important;
-      font-weight: 650 !important;
     }
-    body.hana-tg header svg {
-      opacity: 1 !important;
-    }
-    body.hana-tg .hana-spacer { display: none !important; }
-    body.hana-tg .hana-spacer { flex: 1 1 auto; min-width: 12px; }
+    body.hana-tg header svg { opacity: 1 !important; }
+    body.hana-tg .hana-spacer { display: none !important; flex: 1 1 auto; min-width: 12px; }
     body.hana-tg .hana-counts {
       display: flex;
       align-items: center;
@@ -124,50 +136,34 @@
       width: auto !important;
       min-width: 0 !important;
       height: 28px !important;
-      border: 0 !important;
       background: transparent !important;
-      color: #d7e3ef !important;
-      border-radius: 999px !important;
+      color: #f6eef3 !important;
+      border-radius: 0 !important;
       flex-direction: row !important;
       gap: 6px !important;
       padding: 0 10px !important;
-      box-shadow: none !important;
     }
     body.hana-tg .sticker-msg__size,
     body.hana-tg .sticker-msg__size.bg-bg-user-chat {
       background: transparent !important;
       background-color: transparent !important;
-      border: 0 !important;
-      box-shadow: none !important;
       border-radius: 0 !important;
       padding: 0 !important;
     }
-    body.hana-tg [data-hana-row="1"] {
-      display: flex !important;
-      flex-direction: row !important;
-      background: #0b141a !important;
-    }
+    body.hana-tg [data-hana-row="1"] { display: flex !important; flex-direction: row !important; }
     body.hana-tg [data-hana-col="dialogs"] {
       order: 1 !important;
       width: 340px !important;
       min-width: 320px !important;
       max-width: 360px !important;
       flex: 0 0 340px !important;
-      background: #111b21 !important;
-      border: 0 !important;
-      box-shadow: none !important;
     }
-    body.hana-tg [data-hana-col="dialogs"] > div {
-      border: 0 !important;
-      background: #111b21 !important;
-      width: 100% !important;
-    }
+    body.hana-tg [data-hana-col="dialogs"] > div { width: 100% !important; }
     body.hana-tg [data-hana-col="chat"] {
       order: 2 !important;
       flex: 1 1 auto !important;
       min-width: 0 !important;
       position: relative !important;
-      background: #0b141a !important;
     }
     body.hana-tg [data-hana-col="tasks"] {
       order: 3 !important;
@@ -175,35 +171,34 @@
       min-width: 230px !important;
       max-width: 260px !important;
       flex: 0 0 250px !important;
-      border: 0 !important;
-      box-shadow: none !important;
-      background: #111b21 !important;
     }
-    body.hana-tg [data-testid="tasks-panel"] {
-      width: 250px !important;
-      border: 0 !important;
-      background: #111b21 !important;
-    }
-    .content-body {
-      position: relative !important;
-      background-color: #0b141a !important;
-      background-image: radial-gradient(rgba(134,150,160,.08) 1px, transparent 1px) !important;
-      background-size: 18px 18px !important;
-    }
+    body.hana-tg [data-testid="tasks-panel"] { width: 250px !important; }
+    body.hana-tg .content-body { position: relative !important; background-image: none !important; }
     body.hana-tg .content-body > * { position: relative; z-index: 1; }
-    .bg-bg-user-chat {
-      background-color: #005c4b !important;
-      color: #e9edef !important;
-      border: 0 !important;
-      box-shadow: none !important;
-      border-radius: 8px 8px 2px 8px !important;
+    body.hana-tg .bg-bg-user-chat,
+    body.hana-tg .hana-out .bg-bg-user-chat,
+    body.hana-tg .hana-out [class*="bg-"] {
+      background: #8d6674 !important;
+      background-color: #8d6674 !important;
+      background-image: none !important;
+      color: #fff8f6 !important;
+      border-radius: 16px 16px 4px 16px !important;
     }
     body.hana-tg .hana-in .self-start > div,
-    body.hana-tg .hana-in .items-start > div {
-      background: #202c33 !important;
-      border: 0 !important;
-      box-shadow: none !important;
-      border-radius: 8px 8px 8px 2px !important;
+    body.hana-tg .hana-in .items-start > div,
+    body.hana-tg .hana-in [class*="bg-"] {
+      background: #3e4a60 !important;
+      background-color: #3e4a60 !important;
+      background-image: none !important;
+      color: #f4f7fb !important;
+      border-radius: 16px 16px 16px 4px !important;
+    }
+    body.hana-tg .hana-out .sticker-msg__size,
+    body.hana-tg .hana-in .sticker-msg__size,
+    body.hana-tg .hana-out img,
+    body.hana-tg .hana-in img {
+      background: transparent !important;
+      background-color: transparent !important;
     }
     body.hana-tg [data-testid="emails-number-color-box"],
     body.hana-tg [data-testid="messages-number-color-box"],
@@ -211,9 +206,7 @@
     body.hana-tg [data-testid="profile-ru-modal-trigger"],
     body.hana-tg [data-testid="profile-tu-modal-trigger"] {
       background: transparent !important;
-      border: 0 !important;
-      box-shadow: none !important;
-      border-radius: 999px !important;
+      border-radius: 0 !important;
     }
     body.hana-tg .hana-tools {
       position: static;
@@ -245,55 +238,51 @@
       width: 32px !important;
       height: 32px !important;
       min-width: 32px !important;
-      border-radius: 50% !important;
+      border-radius: 0 !important;
       background: transparent !important;
-      border: 0 !important;
-      box-shadow: none !important;
     }
     body.hana-tg [data-testid="select-dialog-type-trigger"],
     body.hana-tg [data-testid="select-dialog-state-trigger"],
     body.hana-tg [data-testid="select-multichat-trigger"] {
       background: transparent !important;
-      border: 0 !important;
-      color: #8696a0 !important;
-      border-radius: 999px !important;
+      color: #d9c9d1 !important;
+      border-radius: 0 !important;
       height: 32px !important;
-      box-shadow: none !important;
     }
     body.hana-tg [data-testid="select-dialog-type-trigger"].hana-on,
     body.hana-tg [data-testid="select-dialog-state-trigger"].hana-on {
-      background: #005c4b !important;
-      color: #e9edef !important;
+      background: transparent !important;
+      color: #fff7f4 !important;
     }
     body.hana-tg [data-testid="dialogs-search-filter-field"] {
-      background: #202c33 !important;
-      border: 0 !important;
-      border-radius: 8px !important;
+      background: transparent !important;
+      border-radius: 0 !important;
       height: 36px !important;
-      box-shadow: none !important;
+      color: #f6eef3 !important;
     }
     body.hana-tg [data-testid="conversation-list-item"] {
       background: transparent !important;
-      box-shadow: none !important;
-      border-radius: 12px !important;
-      margin: 1px 6px !important;
+      border-radius: 0 !important;
+      margin: 0 !important;
     }
-    body.hana-tg [data-testid="conversation-list-item"]:hover { background: #202c33 !important; }
-    body.hana-tg [data-testid="conversation-list-item"].hana-current { background: #2a3942 !important; }
+    body.hana-tg [data-testid="conversation-list-item"]:hover,
+    body.hana-tg [data-testid="conversation-list-item"].hana-current {
+      background: transparent !important;
+    }
+    body.hana-tg [data-testid="conversation-list-item"].hana-current [data-testid="conversation-list-item-ru-name"] {
+      color: #fff7f4 !important;
+    }
     body.hana-tg [data-testid="task-card"] {
-      background: #1f2c34 !important;
+      background: transparent !important;
       background-image: none !important;
-      box-shadow: none !important;
-      border: 0 !important;
-      border-radius: 10px !important;
-      margin: 6px !important;
+      border-radius: 0 !important;
+      margin: 0 !important;
+      padding-left: 8px !important;
+      padding-right: 8px !important;
     }
     body.hana-tg [data-testid="task-card"].hana-ping { animation: hanaIn .35s ease both; }
     @keyframes hanaIn { from { opacity: .35; transform: translateY(4px); } to { opacity: 1; transform: none; } }
-    body.hana-tg [data-testid="dialog-footer-block"] {
-      background: #1f2c34 !important;
-      padding: 8px 12px 12px !important;
-    }
+    body.hana-tg [data-testid="dialog-footer-block"] { padding: 8px 12px 12px !important; }
     body.hana-tg [data-testid="dialog-footer-form"] {
       display: flex !important;
       align-items: center !important;
@@ -325,11 +314,9 @@
       width: 34px !important;
       height: 34px !important;
       min-width: 34px !important;
-      border-radius: 50% !important;
+      border-radius: 0 !important;
       background: transparent !important;
-      border: 0 !important;
-      box-shadow: none !important;
-      color: #d7e3ef !important;
+      color: #f0e4ea !important;
       pointer-events: auto !important;
     }
     body.hana-tg [data-testid="message-composer-translate"] {
@@ -340,10 +327,9 @@
       height: 34px !important;
       min-width: 0 !important;
       padding: 0 8px !important;
-      border-radius: 999px !important;
+      border-radius: 0 !important;
       background: transparent !important;
-      border: 0 !important;
-      color: #d7e3ef !important;
+      color: #f0e4ea !important;
       pointer-events: auto !important;
     }
     body.hana-tg .message-composer-editor,
@@ -352,11 +338,9 @@
       flex: 1 1 auto !important;
       min-width: 120px !important;
       min-height: 42px !important;
-      background: #202c33 !important;
-      color: #fff !important;
-      border: 0 !important;
-      border-radius: 21px !important;
-      box-shadow: none !important;
+      background: transparent !important;
+      color: #fff8f6 !important;
+      border-radius: 0 !important;
     }
     body.hana-tg [data-testid="dialog-footer-form-send-btn"] {
       order: 3 !important;
@@ -366,11 +350,9 @@
       min-width: 76px !important;
       height: 40px !important;
       margin-left: 6px !important;
-      border-radius: 999px !important;
-      background: #00a884 !important;
-      color: #111b21 !important;
-      border: 0 !important;
-      box-shadow: none !important;
+      border-radius: 0 !important;
+      background: transparent !important;
+      color: #fff7f4 !important;
       font-size: 14px !important;
     }
     body.hana-tg [data-testid="dialog-footer-form-send-btn"]:active { transform: scale(.96); }
@@ -379,8 +361,9 @@
       right: 16px;
       bottom: 16px;
       display: flex;
-      gap: 6px;
+      gap: 10px;
       z-index: 2147483000;
+      background: transparent;
     }
     #hana-fx {
       position: fixed;
@@ -413,15 +396,15 @@
     }
     body.hana-tg .hana-cashflash { animation: hanaCash .7s ease; }
     @keyframes hanaCash {
-      0% { color: #ffe08a !important; }
-      100% { color: #fff; }
+      0% { color: #f0d0dc !important; }
+      100% { color: #fff7f4; }
     }
     #hana-dock button {
       border: 0;
-      background: #202b36;
-      color: #d7e3ef;
-      border-radius: 999px;
-      padding: 4px 8px;
+      background: transparent;
+      color: #f6eef3;
+      border-radius: 0;
+      padding: 4px 0;
       font: 600 11px "Segoe UI", sans-serif;
       cursor: pointer;
     }
@@ -439,7 +422,7 @@
       .hana-bit,
       .hana-cashflash { animation: none; }
     }
-  `;
+`;
 
   try {
     document.documentElement.style.setProperty("--hana-art", `url("${chrome.runtime.getURL("hana-girl.jpg")}")`);
@@ -602,7 +585,7 @@
     const on = skinOn();
     style.disabled = !on;
     document.body.classList.toggle("hana-tg", on);
-    document.getElementById("hana-skin-toggle").textContent = on ? "вид: тг" : "вид: как было";
+    document.getElementById("hana-skin-toggle").textContent = on ? "вид: вкл" : "вид: выкл";
     document.getElementById("hana-sound-toggle").textContent = soundOn() ? "звук вкл" : "звук выкл";
     if (!on) undress();
     clarify(on);

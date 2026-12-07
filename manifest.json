@@ -1,10 +1,17 @@
 {
   "manifest_version": 3,
   "name": "Helper Active Radar",
-  "version": "3.12.0",
-  "description": "Радар Active и VIP. В активе VIP пропускается. Отправка через поле чата.",
-  "permissions": ["activeTab", "scripting", "storage", "alarms"],
-  "host_permissions": ["https://helper-app.com/*"],
+  "version": "3.13.0",
+  "description": "Радар Active и VIP. Мягкий однотонный вид, цвет только у сообщений.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "alarms"
+  ],
+  "host_permissions": [
+    "https://helper-app.com/*"
+  ],
   "action": {
     "default_popup": "popup.html",
     "default_title": "Helper Active Radar"
@@ -14,15 +21,27 @@
   },
   "content_scripts": [
     {
-      "matches": ["https://helper-app.com/*"],
-      "js": ["sound.js", "theme.js", "content.js"],
+      "matches": [
+        "https://helper-app.com/*"
+      ],
+      "js": [
+        "sound.js",
+        "theme.js",
+        "content.js"
+      ],
       "run_at": "document_idle"
     }
   ],
   "web_accessible_resources": [
     {
-      "resources": ["hana-girl.jpg", "active.txt", "vip.txt"],
-      "matches": ["https://helper-app.com/*"]
+      "resources": [
+        "hana-girl.jpg",
+        "active.txt",
+        "vip.txt"
+      ],
+      "matches": [
+        "https://helper-app.com/*"
+      ]
     }
   ]
 }
