@@ -1,1 +1,1 @@
-# Helper Active Radar 3.18.0
+# Helper Active Radar 3.19.0
