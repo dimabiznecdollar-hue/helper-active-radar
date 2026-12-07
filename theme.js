@@ -144,13 +144,11 @@
       flex: 0 0 300px !important;
     }
     body.hana-tg [data-testid="tasks-panel"] { width: 300px !important; background: #2c2824 !important; }
-    body.hana-tg [data-hana-col="chat"] section > div:first-child {
-      height: 64px !important;
-      min-height: 64px !important;
-    }
+    body.hana-tg [data-hana-col="chat"] section > div:first-child,
     body.hana-tg [data-hana-col="chat"] section > div:nth-child(2) {
-      height: 48px !important;
-      min-height: 48px !important;
+      height: auto !important;
+      min-height: 0 !important;
+      overflow: visible !important;
     }
     body.hana-tg [data-testid="profile-ru-modal-trigger"],
     body.hana-tg [data-testid="profile-tu-modal-trigger"] {
@@ -316,9 +314,121 @@
     #hana-dock button {
       border: 0;
       background: transparent;
-      color: #6b645c;
+      color: #f4eee6;
       font: 600 12px "Hana UI", sans-serif;
       cursor: pointer;
+    }
+    body.hana-tg [data-testid="profile-ru-modal-trigger"],
+    body.hana-tg [data-testid="profile-tu-modal-trigger"],
+    body.hana-tg [data-testid="profile-ru-modal-trigger"] > div,
+    body.hana-tg [data-testid="profile-tu-modal-trigger"] > div,
+    body.hana-tg [data-testid="emails-number-color-box"],
+    body.hana-tg [data-testid="messages-number-color-box"] {
+      background: transparent !important;
+      background-image: none !important;
+      border: 0 !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
+      width: auto !important;
+      height: auto !important;
+      min-height: 0 !important;
+    }
+    body.hana-tg [data-testid^="conversation-avatar"],
+    body.hana-tg [data-testid*="avatar"],
+    body.hana-tg [data-testid*="avatar"] img,
+    body.hana-tg [data-testid="profile-ru-modal-trigger"] img,
+    body.hana-tg [data-testid="profile-tu-modal-trigger"] img,
+    body.hana-tg [data-testid="task-card"] img,
+    body.hana-tg header img {
+      border-radius: 999px !important;
+      overflow: hidden !important;
+    }
+    body.hana-tg header button,
+    body.hana-tg header a,
+    body.hana-tg header [class*="bg-"] {
+      background: transparent !important;
+      background-image: none !important;
+      color: #f4eee6 !important;
+      border: 0 !important;
+      box-shadow: none !important;
+    }
+    body.hana-tg [data-testid="operator-navigation-chat"] {
+      background: #3a342e !important;
+      border-radius: 999px !important;
+    }
+    body.hana-tg [data-testid="handle-bookmark-btn"],
+    body.hana-tg [data-testid="handle-premium-status-btn"],
+    body.hana-tg [data-testid="handle-vip-status-btn"],
+    body.hana-tg [data-testid="handle-pin-btn"],
+    body.hana-tg [data-testid="show-notes-btn"],
+    body.hana-tg [data-testid="open-starred-messages-btn"],
+    body.hana-tg [data-testid="open-prior-connection-btn"],
+    body.hana-tg [data-testid="navigate-to-email-chat-btn"],
+    body.hana-tg [data-testid="actions-trigger"],
+    body.hana-tg [data-testid="emoji-btn"],
+    body.hana-tg [data-testid="sticker-btn"],
+    body.hana-tg [data-testid="media-btn"],
+    body.hana-tg [data-testid="gift-btn"],
+    body.hana-tg [data-testid="post-btn"] {
+      background: #e7dfd4 !important;
+      color: #2c2824 !important;
+      border-radius: 999px !important;
+      width: 36px !important;
+      height: 36px !important;
+      min-width: 36px !important;
+      border: 0 !important;
+    }
+    body.hana-tg .cm-editor,
+    body.hana-tg .cm-scroller,
+    body.hana-tg .text-editor,
+    body.hana-tg .message-composer-editor {
+      background: #fffdf9 !important;
+      background-color: #fffdf9 !important;
+      color: #2a2622 !important;
+      border-radius: 22px !important;
+      border: 0 !important;
+    }
+    body.hana-tg .cm-content,
+    body.hana-tg .cm-line {
+      color: #2a2622 !important;
+      caret-color: #2a2622 !important;
+    }
+    body.hana-tg [data-testid="dialog-footer-form-send-btn"] {
+      background: #2c2824 !important;
+      background-color: #2c2824 !important;
+      color: #f6f1ea !important;
+      border-radius: 999px !important;
+      border: 0 !important;
+    }
+    body.hana-tg [data-hana-col="chat"] section .bg-bg-tertiary,
+    body.hana-tg [data-hana-col="chat"] section .bg-bg-secondary,
+    body.hana-tg [data-testid="conversation-hint"] {
+      background: transparent !important;
+      border: 0 !important;
+      box-shadow: none !important;
+    }
+    body.hana-tg [data-testid^="conversation-hint-"] {
+      background: #e7dfd4 !important;
+      border: 0 !important;
+      border-radius: 999px !important;
+      color: #2c2824 !important;
+      width: 32px !important;
+      height: 32px !important;
+    }
+    body.hana-tg [data-hana-col="chat"] .w-px { display: none !important; }
+    body.hana-tg [data-hana-col="chat"] section > div:first-child div,
+    body.hana-tg [data-hana-col="chat"] section > div:nth-child(2),
+    body.hana-tg [data-hana-col="chat"] section > div:nth-child(2) div {
+      border-width: 0 !important;
+      box-shadow: none !important;
+    }
+    body.hana-tg [data-hana-col="chat"] section > div:first-child button:not([data-testid="profile-ru-modal-trigger"]):not([data-testid="profile-tu-modal-trigger"]) {
+      border: 0 !important;
+      border-radius: 999px !important;
+      background: #e7dfd4 !important;
+      color: #2c2824 !important;
+      width: 36px !important;
+      height: 36px !important;
     }
     #hana-fx { display: none !important; }
 `;
