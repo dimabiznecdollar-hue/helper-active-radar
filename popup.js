@@ -4,23 +4,25 @@ document.addEventListener('DOMContentLoaded', async () => {
   const mode = document.getElementById('mode');
   const autoRefresh = document.getElementById('autoRefresh');
   const status = document.getElementById('status');
-  const vipSkip = document.getElementById('vipSkip');
-  const vipDaily = document.getElementById('vipDaily');
-  const POOL_VERSION = 5;
+  const POOL_VERSION = 18;
 
-  const saved = await chrome.storage.local.get(['templates', 'interval', 'mode', 'autoRefresh', 'templatePool', 'poolVersion', 'vipSkip', 'vipDaily']);
+  const saved = await chrome.storage.local.get(['templates', 'interval', 'mode', 'autoRefresh', 'activePool', 'vipPool', 'poolVersion']);
   if (saved.templates) templates.value = saved.templates;
   if (saved.interval) interval.value = saved.interval;
-  if (saved.mode === 'active') mode.value = saved.mode;
+  if (saved.mode) mode.value = saved.mode;
   autoRefresh.checked = saved.autoRefresh !== false;
-  if (saved.vipSkip) vipSkip.value = saved.vipSkip;
-  vipDaily.checked = saved.vipDaily !== false;
 
-  if (saved.poolVersion === POOL_VERSION && saved.templatePool && saved.templatePool.length) {
-    status.textContent = `В пуле осталось: ${saved.templatePool.length}`;
+  const pool = saved.mode === 'vip' ? saved.vipPool : saved.activePool;
+  if (saved.poolVersion === POOL_VERSION && pool && pool.length) {
+    status.textContent = `В пуле осталось: ${pool.length}`;
   } else {
-    status.textContent = 'Новые байты встанут при запуске';
+    status.textContent = 'Заготовки встанут при запуске';
   }
+
+  mode.onchange = () => {
+    if (mode.value === 'vip' && interval.value === '3') interval.value = '1';
+    if (mode.value === 'active' && interval.value === '1') interval.value = '3';
+  };
 
   document.getElementById('start').onclick = async () => {
     const config = {
@@ -31,18 +33,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     };
     await chrome.storage.local.set(config);
     chrome.runtime.sendMessage({ action: 'start', config });
-    status.textContent = 'Active запущен';
-  };
-
-  document.getElementById('vip').onclick = async () => {
-    const config = {
-      vipSkip: vipSkip.value,
-      vipDaily: vipDaily.checked,
-      mode: 'vip'
-    };
-    await chrome.storage.local.set(config);
-    chrome.runtime.sendMessage({ action: 'startVip', config });
-    status.textContent = 'VIP пошёл по офлайн, до низа';
+    status.textContent = 'Радар запущен';
   };
 
   document.getElementById('stop').onclick = () => {

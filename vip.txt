@@ -1,0 +1,12 @@
+{name}, I'm {her}. I hope your day was kind.
+Hey {name}, just a soft hello from me.
+{name}, thinking of you quietly. How are you?
+I'm {her}. Did today treat you well, {name}?
+{name}, a calm hello. Are you resting?
+Hey {name}, I hope you're warm and unhurried.
+{name}, I'm {her}. Would a gentle chat be nice?
+Just checking in, {name}. Are you doing okay?
+{name}, I saved a smile for you. How is tonight?
+I'm {her}. Hope the evening is easy, {name}.
+{name}, no rush. I just wanted you to see my hello.
+Hey {name}, I'm {her}. Are you somewhere cozy?
