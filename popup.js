@@ -4,7 +4,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   const mode = document.getElementById('mode');
   const autoRefresh = document.getElementById('autoRefresh');
   const status = document.getElementById('status');
-  const POOL_VERSION = 18;
+  const POOL_VERSION = 19;
 
   const saved = await chrome.storage.local.get(['templates', 'interval', 'mode', 'autoRefresh', 'activePool', 'vipPool', 'poolVersion']);
   if (saved.templates) templates.value = saved.templates;

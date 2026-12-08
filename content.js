@@ -41,7 +41,7 @@ if (!window.__HELPER_RADAR__) {
     el.textContent = text;
   }
 
-  const POOL_VERSION = 18;
+  const POOL_VERSION = 19;
 
   function firstName(raw) {
     const clean = String(raw || '').replace(/[,|]/g, ' ').replace(/\s+/g, ' ').trim();
